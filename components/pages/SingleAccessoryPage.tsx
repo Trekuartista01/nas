@@ -27,7 +27,6 @@ export default function SingleAccessoryPage({ accessory: a, all }: { accessory: 
         word={ACCESSORY_CATEGORY_WORD[a.category]}
         views={VIEW_LABELS.map((label) => ({ label, image: a.image }))}
         isNew={a.isNew}
-        cutout={a.cutout}
         colours={a.colours}
         specs={a.specs}
         price={a.price}

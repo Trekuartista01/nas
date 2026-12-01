@@ -6,7 +6,6 @@
  * Every field is optional. A model with no entry gets the plain photo with a soft fade,
  * no callouts, no swatches and no 360 control, so nothing on the page ever leads nowhere.
  */
-import { siteMedia } from "@/lib/supabase/config";
 
 export interface ShowcaseHotspot {
   /** Position on the cut-out image, in % of its width/height. */
@@ -39,9 +38,9 @@ export interface ModelShowcase {
 
 const showcase: Record<string, ModelShowcase> = {
   "nas-max-x-125": {
-    // TEMP cut-out made from the showroom photo (a second scooter behind it is still in the shot).
-    // Replace with a studio cut-out from the client, then re-check the hotspot positions.
-    cutout: siteMedia("/images/nas-model-nas-max-x-125-cutout.webp"),
+    // The TEMP cut-out of the old photo was dropped when the line got the ADV 125 photos (Dec 2026):
+    // the model page now shows the catalog photo. Add a studio cut-out here when the client sends one,
+    // then re-check the hotspot positions.
     aspect: 1345 / 1117,
     headlight: { x: 21, y: 44 },
     // Only features visible in the photo. Confirm wording with the client.
@@ -52,15 +51,13 @@ const showcase: Record<string, ModelShowcase> = {
       { x: 86, y: 74, label: "Motor 125 cc", side: "right" },
     ],
     colours: [
-      { name: "E zezë mat", hex: "#1b1c1e", image: siteMedia("/images/nas-model-nas-max-x-125-cutout.webp") },
+      { name: "E zezë mat", hex: "#1b1c1e" },
       // Placeholders until the client confirms which colours are in stock (and sends the photos).
       { name: "[NGJYRA 2]", hex: "#5d6166" },
       { name: "[NGJYRA 3]", hex: "#d9d9d6" },
     ],
   },
-  // Cut-out only (homepage lineup + model page stage). TEMP, made from the showroom photos.
-  "nas-max-x-200": { cutout: siteMedia("/images/nas-model-nas-max-x-200-cutout.webp"), aspect: 1200 / 904 },
-  "nas-sky-5-125": { cutout: siteMedia("/images/nas-model-nas-sky-5-125-cutout.webp"), aspect: 723 / 820 },
+  // MAX-X 200 / SKY 5 125: their TEMP cut-outs (old photos) were dropped in Dec 2026, see above.
 };
 
 export function getShowcase(slug: string): ModelShowcase | undefined {

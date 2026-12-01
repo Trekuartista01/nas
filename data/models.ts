@@ -36,13 +36,16 @@ export const TYPE_LABEL_EN: Record<VehicleType, string> = { sport: "SPORT", dirt
 export const LICENCE_RANK: Record<Licence, number> = { AM: 0, A1: 1, A2: 2, A: 3 };
 
 const img = (name: string) => siteMedia(`/images/nas-model-${name}.jpg`);
+/** NAS line photos (Dec 2026: client renders of the ADV 125 in a garage, one per model for now), in public/images/models/. */
+const adv = (n: number) => siteMedia(`/images/models/nas-adv-${n}.webp`);
 
 export const models: Model[] = [
-  { slug: "nas-max-x-125", brand: "NAS", name: "MAX-X 125", type: "scooter", cc: 125, licence: "A1", price: 3290, isNew: true, image: img("nas-max-x-125") },
-  { slug: "nas-max-x-200", brand: "NAS", name: "MAX-X 200", type: "scooter", cc: 200, licence: "A2", price: 3990, isNew: false, image: img("nas-max-x-200") },
-  { slug: "nas-sky-5-125", brand: "NAS", name: "SKY 5 125", type: "scooter", cc: 125, licence: "A1", price: 2290, isNew: false, image: img("nas-sky-5-125") },
-  // PLACEHOLDER 4th NAS model (fills the lineup's row of four). Replace name/cc/licence/price/photo in Admin → Modelet.
-  { slug: "nas-modeli", brand: "NAS", name: "[MODELI]", type: "scooter", cc: 125, licence: "A1", price: 2990, isNew: false },
+  { slug: "nas-max-x-125", brand: "NAS", name: "MAX-X 125", type: "scooter", cc: 125, licence: "A1", price: 3290, isNew: true, image: adv(1) },
+  { slug: "nas-max-x-200", brand: "NAS", name: "MAX-X 200", type: "scooter", cc: 200, licence: "A2", price: 3990, isNew: false, image: adv(3) },
+  { slug: "nas-sky-5-125", brand: "NAS", name: "SKY 5 125", type: "scooter", cc: 125, licence: "A1", price: 2290, isNew: false, image: adv(2) },
+  // PLACEHOLDER 4th and 5th NAS models (five in the line for now, Dec 2026). Replace name/cc/licence/price in Admin → Modelet.
+  { slug: "nas-modeli", brand: "NAS", name: "[MODELI]", type: "scooter", cc: 125, licence: "A1", price: 2990, isNew: false, image: adv(4) },
+  { slug: "nas-modeli-2", brand: "NAS", name: "[MODELI] 2", type: "scooter", cc: 125, licence: "A1", price: 2990, isNew: false, image: adv(5) },
   { slug: "skuter-50", brand: "[MARKA]", name: "[MODELI] 50", type: "scooter", cc: 50, licence: "AM", price: 1490, isNew: false, image: img("nas-max-x-125") }, // STAND-IN photo until the real 50cc model photo arrives
   { slug: "zontes-703rr", brand: "ZONTES", name: "703 RR", type: "sport", cc: 703, licence: "A", price: 6900, isNew: true, image: img("zontes-703rr") },
   { slug: "zontes-g1-200", brand: "ZONTES", name: "G1 200", type: "sport", cc: 200, licence: "A2", price: 2890, isNew: false, image: img("zontes-g1-200") },

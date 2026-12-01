@@ -43,8 +43,6 @@ interface ProductDetailProps {
   word: string;
   views: ProductView[];
   isNew?: boolean;
-  /** Transparent cut-out photo: shown whole on the stage, without the edge-fade mask. */
-  cutout?: boolean;
   colours?: ProductColour[];
   specs: ProductSpec[];
   price: number;
@@ -57,7 +55,7 @@ interface ProductDetailProps {
  * Product detail layout (design: NAS Aksesoret Detail Page.png).
  * Built generic so /modelet/[slug] can reuse it with bike views and specs.
  */
-export default function ProductDetail({ brand, name, word, views, isNew = false, cutout = false, colours = [], specs, price, related, details }: ProductDetailProps) {
+export default function ProductDetail({ brand, name, word, views, isNew = false, colours = [], specs, price, related, details }: ProductDetailProps) {
   const lang = useLang();
   const t = useT();
   const [view, setView] = useState(0);
@@ -79,8 +77,8 @@ export default function ProductDetail({ brand, name, word, views, isNew = false,
         </div>
 
         <div className="container-moto relative grid min-h-[420px] grid-rows-[1fr_auto] pb-6 pt-10 sm:min-h-[520px] lg:min-h-[600px] lg:pt-16">
-          {/* Product photo, edges faded into the page */}
-          <div className="relative mx-auto flex w-full max-w-[560px] items-center justify-center">
+          {/* Product photo, shown whole as it is (no fade), over the giant name (Dec 2026). */}
+          <div className="relative mx-auto flex w-full max-w-[980px] items-center justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${view}-${current?.image}`}
@@ -88,11 +86,11 @@ export default function ProductDetail({ brand, name, word, views, isNew = false,
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 1.02 }}
                 transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-                className={`aspect-[0.9/1] w-full lg:aspect-[1.05/1] ${cutout ? "" : "[mask-image:radial-gradient(ellipse_at_center,#000_45%,transparent_72%)]"}`}
+                className="aspect-[4/3] w-full sm:aspect-[16/10]"
               >
                 {current?.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={current.image} alt={`${brand} ${name}, ${t("pamja", "view")} ${labelText(current.label, lang).toLowerCase()}`} className={`size-full ${cutout ? "object-contain" : "object-cover"}`} />
+                  <img src={current.image} alt={`${brand} ${name}, ${t("pamja", "view")} ${labelText(current.label, lang).toLowerCase()}`} className="size-full object-contain" />
                 ) : (
                   <span className="flex size-full items-center justify-center text-xs tracking-[0.14em] text-[#6f6f6f]">
                     [FOTO · {name} · {current ? labelText(current.label, lang) : ""}]

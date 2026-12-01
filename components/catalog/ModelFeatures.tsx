@@ -12,7 +12,7 @@ import { useT } from "@/components/i18n/lang";
  * (VisionPanels): each panel is a sticky full screen, the next one slides up over it, and the one
  * being covered shrinks to 0.92 and darkens. The strip photos are very wide (about 4:1), so from
  * 768px the photo shows whole across the panel with a blurred copy of itself filling the screen
- * behind it; on phones it fills the panel (cropped). Reduced motion: the panels simply stack.
+ * behind it; on phones it fills the panel (cropped). Normal photos (`fill`) cover the panel everywhere. Reduced motion: the panels simply stack.
  *
  * Progress maths as in VisionPanels: n screens tall, (n - 1) screens of pinned scroll, so
  * `progress × (n - 1) - i` is 0 → 1 while panel i is being covered by panel i + 1.
@@ -65,20 +65,22 @@ function Panel({
       <video src={f.video} poster={f.image} muted autoPlay loop playsInline preload="metadata" aria-hidden className={className} />
     ) : f.image ? (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={f.image} alt="" loading="lazy" draggable={false} className={className} />
+      <img src={f.image} alt="" loading="lazy" draggable={false} className={className} style={f.position ? { objectPosition: f.position } : undefined} />
     ) : null;
 
   return (
     <section aria-label={f.title} className={`relative h-svh min-h-[520px] overflow-hidden border-t border-line ${pin ? "sticky top-0" : ""}`}>
       <motion.div style={{ scale }} className="absolute inset-0 overflow-hidden bg-black will-change-transform">
         {/* Ambient fill: the same photo, blurred and dark (from 768px, where the strip shows whole). */}
-        {f.image && (
+        {f.image && !f.fill && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={f.image} alt="" aria-hidden loading="lazy" className="absolute inset-0 hidden size-full scale-125 object-cover opacity-50 blur-3xl md:block" />
         )}
 
         <motion.div style={{ y }} className="absolute inset-0 flex items-center">
-          <div className="relative h-full w-full md:h-auto md:aspect-[4/1]">
+          {/* Strips: the whole strip across the panel from 768px. `fill` photos: cover the panel, a little
+              taller than it so the drift never shows an edge. */}
+          <div className={f.fill ? "absolute inset-x-0 -inset-y-[6%]" : "relative h-full w-full md:h-auto md:aspect-[4/1]"}>
             {media("absolute inset-0 size-full object-cover") ?? (
               <span className="absolute inset-0 flex items-center justify-center bg-[linear-gradient(135deg,#1c1c1c,#0b0b0b)] text-xs tracking-[0.14em] text-[#5f5f5f]">
                 [FOTO · {f.title}]

@@ -27,6 +27,10 @@ export interface ModelFeature {
   image?: string;
   /** Short muted loop instead of the photo (no audio). */
   video?: string;
+  /** A normal photo (not a ~4:1 strip): fills the whole panel on every screen size. */
+  fill?: boolean;
+  /** object-position for a `fill` photo, e.g. "50% 55%". */
+  position?: string;
 }
 
 export interface ModelDetails {
@@ -40,20 +44,39 @@ export interface ModelDetails {
   features?: ModelFeature[];
 }
 
-const details: Record<string, ModelDetails> = {};
-
 const DETAIL = siteMedia("/detail-images/web");
 
 /**
- * TEMP strips shown on every model until it has its own features (Nov 2026: the only detail photos we
- * have; they show another brand's bike, so replace them per model when the client sends NAS ones).
- * Captions as in the design; the switchgear one has no caption in the design yet.
+ * Stage views from the client's ADV 125 studio set (Dec 2026, public/detail-images/NAS-ADV125-*;
+ * WebP copies in detail-images/web/adv125/). One colour per model for now. There is no rear shot in
+ * the set: PRAPA uses the angled side cut-out (it shows the tail) and DETAJ the dark studio side shot
+ * until the client sends real rear / detail / cockpit photos. ANASH stays the catalog photo.
+ */
+const adv125 = (colour: string): ModelDetails["views"] => ({
+  PËRPARA: `${DETAIL}/adv125/${colour}-front-cutout.webp`,
+  PRAPA: `${DETAIL}/adv125/${colour}-side-cutout.webp`,
+  DETAJ: `${DETAIL}/adv125/${colour}-side-dark.webp`,
+});
+
+const details: Record<string, ModelDetails> = {
+  "nas-max-x-125": { views: adv125("nardo-grey") },
+  "nas-max-x-200": { views: adv125("matt-green") },
+  "nas-sky-5-125": { views: adv125("matt-black") },
+  "nas-modeli": { views: adv125("matt-red") },
+  "nas-modeli-2": { views: adv125("white") },
+};
+
+/**
+ * Detail panels shown on every model until it has its own features (Dec 2026: Unsplash close-ups
+ * sent by the client, public/detail-images/web/detail-*.webp; they show other brands' bikes, e.g. a
+ * Royal Enfield headlight and Öhlins brakes, so replace them per model with NAS shots). Captions are
+ * placeholders until the client names the features. The earlier Zontes strips (keyless.webp, …) are unused.
  */
 export const DEFAULT_FEATURES: ModelFeature[] = [
-  { title: "GEN 2.5 KEYLESS CONTROL SYSTEM", image: `${DETAIL}/keyless.webp` },
-  { title: "[FEATURE · HANDLEBAR CONTROLS]", image: `${DETAIL}/controls.webp` },
-  { title: "TFT FULL COLOR LCD SCREEN PANEL", image: `${DETAIL}/tft.webp` },
-  { title: "ECO AND SPORT", image: `${DETAIL}/eco-sport.webp` },
+  { title: "[FEATURE · HEADLIGHT]", image: `${DETAIL}/detail-headlight.webp`, fill: true, position: "60% 42%" },
+  { title: "[FEATURE · DASHBOARD]", image: `${DETAIL}/detail-dashboard.webp`, fill: true, position: "35% 50%" },
+  { title: "[FEATURE · HANDLEBAR CONTROLS]", image: `${DETAIL}/detail-controls-top.webp`, fill: true, position: "50% 60%" },
+  { title: "[FEATURE · BRAKES]", image: `${DETAIL}/detail-brakes.webp`, fill: true, position: "40% 50%" },
 ];
 
 /** TEMP media block (above SPECS) on every model until it has its own photo or video. Same Zontes caveat. */

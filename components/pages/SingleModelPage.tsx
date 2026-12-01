@@ -49,7 +49,6 @@ export default function SingleModelPage({ model: m, all }: { model: Model; all: 
         name={m.name}
         word={`${m.brand} ${m.name}`}
         views={MODEL_VIEWS.map((key) => ({ label: MODEL_VIEW_LABEL[key], image: key === "ANASH" ? side : d.views?.[key] }))}
-        cutout={!d.views?.ANASH && Boolean(show?.cutout)}
         colours={show?.colours}
         isNew={m.isNew}
         specs={[

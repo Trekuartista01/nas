@@ -6,8 +6,7 @@ const WEB = siteMedia("/nas-images/web");
 export const NAS_PAGES = {
   brand: {
     hero: `${WEB}/concrete-helmet-light.webp`,
-    /** Traced from the design PNG (transparent, black ink); no original file was supplied. */
-    lion: `${WEB}/lion-emblem.png`,
+    lion: `${WEB}/lion-badge.png`, // client logo, Dec 2026 (531 x 647, transparent); lion-emblem.png stays for ChromeLion
     vision: [
       {
         title: "ORIGIN",

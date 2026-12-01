@@ -69,7 +69,7 @@ export default function BrandPage() {
           <div className="container-moto grid items-center gap-12 py-[clamp(90px,10vw,150px)] md:grid-cols-2 md:gap-16">
             <Rise from="left" duration={MOTION.image} className="mx-auto w-[min(380px,70%)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={P.lion} alt="NAS" width={760} height={922} className="h-auto w-full" />
+              <img src={P.lion} alt="NAS" width={531} height={647} className="h-auto w-full" />
             </Rise>
             <div>
               <Rise>

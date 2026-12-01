@@ -14,8 +14,8 @@ import LogoFlashVideo from "@/components/nas/LogoFlashVideo";
  */
 export default function SportLine() {
   return (
-    <section id="sport-line" aria-label="Sport Line" className="relative scroll-mt-20 bg-ink md:motion-safe:-mt-[100vh]">
-      <div className="pb-[clamp(70px,8vw,110px)]">
+    <section id="sport-line" aria-label="Sport Line" className="relative scroll-mt-20 bg-ink">
+      <div>
         <LogoFlashVideo caption={RED_S_LINE} />
       </div>
     </section>

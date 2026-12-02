@@ -3,7 +3,7 @@ import { ModelIntro, ModelRelated } from "@/components/catalog/ModelStory";
 import ProductDetail from "@/components/catalog/ProductDetail";
 import SpecsSection from "@/components/catalog/SpecsSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { DEFAULT_FEATURES, DEFAULT_MEDIA, getModelDetails, MODEL_VIEW_LABEL, MODEL_VIEWS } from "@/data/model-details";
+import { DEFAULT_FEATURES, DEFAULT_MEDIA, getModelDetails, MODEL_VIEW_LABEL } from "@/data/model-details";
 import { getShowcase } from "@/data/model-showcase";
 import { modelSpecs, modelSpecValue, TYPE_LABEL, type Model } from "@/data/models";
 import { productSchema } from "@/lib/structured-data";
@@ -20,7 +20,7 @@ function related(m: Model, all: Model[], count = 3): Model[] {
 }
 
 /**
- * /modelet/[slug] (design: Frame 27764, Nov 2026). Stage with the view tabs, name + colours, the
+ * /modelet/[slug] (design: Frame 27764, Nov 2026). Stage with the side cut-out only (no view tabs, Dec 2026), name + colours, the
  * specs strip with the price, the tagline and the big media block, SPECS, the feature strips and
  * "You may also like" with the homepage Range cards (ProductDetail + ModelStory + ModelFeatures). Per-model copy and media: data/model-details.ts;
  * cut-out and colours: data/model-showcase.ts. (The earlier ModelShowcase hero was removed with the financing, Nov 2026.)
@@ -48,7 +48,7 @@ export default function SingleModelPage({ model: m, all }: { model: Model; all: 
         brand={m.brand}
         name={m.name}
         word={`${m.brand} ${m.name}`}
-        views={MODEL_VIEWS.map((key) => ({ label: MODEL_VIEW_LABEL[key], image: key === "ANASH" ? side : d.views?.[key] }))}
+        views={[{ label: MODEL_VIEW_LABEL.ANASH, image: side }]}
         colours={show?.colours}
         isNew={m.isNew}
         specs={[

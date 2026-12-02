@@ -47,15 +47,13 @@ export interface ModelDetails {
 const DETAIL = siteMedia("/detail-images/web");
 
 /**
- * Stage views from the client's ADV 125 studio set (Dec 2026, public/detail-images/NAS-ADV125-*;
- * WebP copies in detail-images/web/adv125/). One colour per model for now. There is no rear shot in
- * the set: PRAPA uses the angled side cut-out (it shows the tail) and DETAJ the dark studio side shot
- * until the client sends real rear / detail / cockpit photos. ANASH stays the catalog photo.
+ * Stage photo from the client's ADV 125 studio set (Dec 2026, public/detail-images/NAS-ADV125-*;
+ * WebP copies in detail-images/web/adv125/), one colour per model for now. The stage shows only the
+ * side cut-out (no background; client, Dec 2026), so there are no view tabs. The catalog card keeps
+ * its garage photo (models.image). The set's front cut-outs and dark side shots are unused for now.
  */
 const adv125 = (colour: string): ModelDetails["views"] => ({
-  PËRPARA: `${DETAIL}/adv125/${colour}-front-cutout.webp`,
-  PRAPA: `${DETAIL}/adv125/${colour}-side-cutout.webp`,
-  DETAJ: `${DETAIL}/adv125/${colour}-side-dark.webp`,
+  ANASH: `${DETAIL}/adv125/${colour}-side-cutout.webp`,
 });
 
 const details: Record<string, ModelDetails> = {

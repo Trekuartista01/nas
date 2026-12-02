@@ -24,10 +24,9 @@ const ease = MOTION.ease;
  * scroll intro SportLineIntro.tsx, kept unused). #sport, about one screen: kicker, "SPORT" white and
  * "LINE" outlined red with a red dot, the Sport Line idea text and "ZBULO SPORT LINE" (BlockButton, like the CTA) → /sport-line on
  * the left; on the right the pedestal shot in a slanted frame with a red outline offset behind it,
- * the red "S · 125 CC" tag and the Sport Line badge close-up overlapping its lower-left corner.
+ * and the Sport Line badge close-up overlapping its lower-left corner.
  * Intro (once, in view): kicker, the two words rise from their masks, text and button rise; the
- * frame wipes up from the bottom, the outline follows, the close-up slides in from the left, the tag
- * drops in. Scroll: the bike drifts inside its frame and the close-up moves a little faster.
+ * frame wipes up from the bottom, the outline follows, the close-up slides in from the left. Scroll: the bike drifts inside its frame and the close-up moves a little faster.
  * The logo → video screen (SportLine.tsx) follows as its own pinned section.
  */
 export default function SportLineFeature() {
@@ -149,14 +148,6 @@ export default function SportLineFeature() {
               />
             </motion.div>
 
-            {/* S · 125 CC tag. TODO(client): confirm the wording (from the design). */}
-            <motion.span
-              data-anim
-              className="absolute right-[10%] top-[4%] bg-red px-3.5 py-2 text-[clamp(10px,0.8vw,12px)] font-extrabold uppercase italic tracking-[0.12em] text-white"
-              variants={v({ opacity: 0, y: -14 }, { opacity: 1, y: 0, transition: { duration: 0.6, ease, delay: 1.2 } })}
-            >
-              S · 125 cc
-            </motion.span>
 
             {/* Sport Line badge close-up over the lower-left corner. */}
             <motion.div style={{ y: insetY }} className="absolute bottom-[7%] left-[-5%] w-[46%] lg:left-[-8%]">

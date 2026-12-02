@@ -18,19 +18,23 @@ export const CATEGORY_TAG: Record<VehicleType, Copy> = {
 const CARD_CUT = "polygon(55px 0, 100% 0, 100% calc(100% - 66px), calc(100% - 65px) 100%, 0 100%, 0 55px)";
 /** The photo repeats the top-left cut, parallel to the card's at the 16px padding. */
 const PHOTO_CUT = "polygon(46px 0, 100% 0, 100% 100%, 0 100%, 0 46px)";
-/** Arrow box: a square with the brand's 45° top-left cut (circles are not part of the NAS language). */
-const BOX_CUT = "polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px)";
-/** Its 1px outline: outer shape minus the inner one (evenodd; the diagonal moves in by √2). */
+/**
+ * Arrow box (design image 96, Dec 2026): a wide box with the top-left and bottom-right corners cut at
+ * 45° (the card's own shape), red outline. Circles are not part of the NAS language.
+ * 78 × 46px, cuts 28px; the outline is 1.5px (outer shape minus the inner one, evenodd: on the
+ * diagonals the inner line moves in by 1.5 × √2, so its ends sit 0.62px further along).
+ */
+const BOX_CUT = "polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px)";
 const BOX_OUTLINE =
-  "polygon(evenodd, 14px 0, 100% 0, 100% 100%, 0 100%, 0 14px, 14px 0, 14.4px 1px, 1px 14.4px, 1px calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) 1px, 14.4px 1px)";
+  "polygon(evenodd, 28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px, 28px 0, 28.62px 1.5px, 1.5px 28.62px, 1.5px calc(100% - 1.5px), calc(100% - 28.62px) calc(100% - 1.5px), calc(100% - 1.5px) calc(100% - 28.62px), calc(100% - 1.5px) 1.5px, 28.62px 1.5px)";
 
-/** Outlined arrow box with the cut corner; card hover / focus fills it red and nudges the arrow right. */
+/** Red-outlined arrow box with two cut corners; card hover / focus fills it red and nudges the arrow right. */
 function ArrowBox() {
   return (
-    <span aria-hidden style={{ clipPath: BOX_CUT }} className="relative flex size-14 shrink-0 items-center justify-center">
+    <span aria-hidden style={{ clipPath: BOX_CUT }} className="relative flex h-[46px] w-[78px] shrink-0 items-center justify-center">
       <span className="absolute inset-0 bg-red opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
-      <span style={{ clipPath: BOX_OUTLINE }} className="absolute inset-0 bg-white/40 transition-colors duration-300 group-hover:bg-red group-focus-visible:bg-red" />
-      <TbArrowRight size={18} className="relative transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
+      <span style={{ clipPath: BOX_OUTLINE }} className="absolute inset-0 bg-red" />
+      <TbArrowRight size={20} className="relative transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
     </span>
   );
 }
@@ -38,7 +42,7 @@ function ArrowBox() {
 /**
  * Dark model card (NAS designs): the bike photo leads, on a dark panel with a thin border.
  * Number top-left, category top-right, wide uppercase name with a short red underline, the price
- * small as "From €X", and an outlined arrow box with a cut corner. The whole card is the link.
+ * small as "From €X", and a red-outlined arrow box with two cut corners. The whole card is the link.
  * Hover / keyboard focus: photo scales to 1.05, the underline grows to the name's width, the arrow
  * box fills red and the arrow nudges right. Size comes from `className` (the parent decides).
  */

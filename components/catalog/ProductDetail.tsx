@@ -129,9 +129,6 @@ export default function ProductDetail({ brand, name, word, views, isNew = false,
               <T sq="E RE" en="NEW" />
             </span>
           )}
-          <span className="absolute bottom-6 right-4 hidden text-[15px] text-muted sm:right-6 sm:block lg:right-14">
-            <T sq="360 pamje" en="360 view" />
-          </span>
         </div>
       </section>
 

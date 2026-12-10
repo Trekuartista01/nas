@@ -27,7 +27,7 @@ export interface Model {
 export const TYPE_LABEL: Record<VehicleType, string> = {
   sport: "SPORT",
   dirt: "DIRT",
-  scooter: "SKUTER",
+  scooter: "SCOOTER",
   atv: "ATV",
 };
 /** English labels for the language switch (TYPE_LABEL stays the Albanian one, also used by search). */
@@ -44,9 +44,9 @@ export const models: Model[] = [
   { slug: "nas-max-x-200", brand: "NAS", name: "MAX-X 200", type: "scooter", cc: 200, licence: "A2", price: 3990, isNew: false, image: adv(3) },
   { slug: "nas-sky-5-125", brand: "NAS", name: "SKY 5 125", type: "scooter", cc: 125, licence: "A1", price: 2290, isNew: false, image: adv(2) },
   // PLACEHOLDER 4th and 5th NAS models (five in the line for now, Dec 2026). Replace name/cc/licence/price in Admin → Modelet.
-  { slug: "nas-modeli", brand: "NAS", name: "[MODELI]", type: "scooter", cc: 125, licence: "A1", price: 2990, isNew: false, image: adv(4) },
-  { slug: "nas-modeli-2", brand: "NAS", name: "[MODELI] 2", type: "scooter", cc: 125, licence: "A1", price: 2990, isNew: false, image: adv(5) },
-  { slug: "skuter-50", brand: "[MARKA]", name: "[MODELI] 50", type: "scooter", cc: 50, licence: "AM", price: 1490, isNew: false, image: img("nas-max-x-125") }, // STAND-IN photo until the real 50cc model photo arrives
+  { slug: "nas-modeli", brand: "NAS", name: "[MODEL]", type: "scooter", cc: 125, licence: "A1", price: 2990, isNew: false, image: adv(4) },
+  { slug: "nas-modeli-2", brand: "NAS", name: "[MODEL] 2", type: "scooter", cc: 125, licence: "A1", price: 2990, isNew: false, image: adv(5) },
+  { slug: "skuter-50", brand: "[BRAND]", name: "[MODEL] 50", type: "scooter", cc: 50, licence: "AM", price: 1490, isNew: false, image: img("nas-max-x-125") }, // STAND-IN photo until the real 50cc model photo arrives
   { slug: "zontes-703rr", brand: "ZONTES", name: "703 RR", type: "sport", cc: 703, licence: "A", price: 6900, isNew: true, image: img("zontes-703rr") },
   { slug: "zontes-g1-200", brand: "ZONTES", name: "G1 200", type: "sport", cc: 200, licence: "A2", price: 2890, isNew: false, image: img("zontes-g1-200") },
   { slug: "mrz-da250-enduro", brand: "MRZ", name: "DA250 ENDURO", type: "dirt", cc: 250, licence: "A2", price: 3490, isNew: true, image: img("mrz-da250-enduro") },
@@ -159,7 +159,7 @@ export function modelSpecs(m: Pick<Model, "slug" | "cc">): PageSpecGroup[] {
 }
 
 /**
- * Full technical data for the downloadable brochure (/modelet/[slug]/broshura.pdf), laid out like
+ * Full technical data for the downloadable brochure (/models/[slug]/brochure.pdf), laid out like
  * the manufacturer's "Technical Data" sheet: three columns of label/value rows. Shares the keys of
  * MODEL_SPECS with the SPECS section, so one value fills both; missing ones stay [XX] placeholders.
  */

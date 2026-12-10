@@ -73,7 +73,7 @@ export default function VehicleCards({ items, stats }: { items: VehicleCategory[
 
               <div className="relative flex justify-between text-xs tracking-[0.14em] text-faint">
                 <span>{item.num}</span>
-                <span className={has ? "" : "text-highlight"}>{has ? `${st.count} ${st.count === 1 ? "MODEL" : "MODELE"}` : "SË SHPEJTI"}</span>
+                <span className={has ? "" : "text-highlight"}>{has ? `${st.count} ${st.count === 1 ? "MODEL" : "MODELE"}` : "COMING SOON"}</span>
               </div>
 
               <div className="relative">
@@ -90,7 +90,7 @@ export default function VehicleCards({ items, stats }: { items: VehicleCategory[
                           nga <span className="font-bold text-white">{eur(st.from)}</span> · Patenta {st.licences}
                         </>
                       ) : (
-                        "Modelet vijnë së shpejti në showroom"
+                        "Models coming to the showroom soon"
                       )}
                     </p>
                   </div>

@@ -85,13 +85,6 @@
   }
 }
 
-/* ───────────────── Language switch ─────────────────
-   <T sq en> (components/i18n/T.tsx) renders both; only the one matching <html data-lang> shows. */
-html:not([data-lang="en"]) .i18n-en,
-html[data-lang="en"] .i18n-sq {
-  display: none !important;
-}
-
 /* ───────────────── Utilities ───────────────── */
 /* Publica Sans tops out at 800 (ExtraBold). font-stretch only matters if a width-axis font returns. */
 @utility headline {

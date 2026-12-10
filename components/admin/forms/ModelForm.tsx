@@ -29,7 +29,7 @@ export default function ModelForm({ row, brandNames }: { row?: ModelRow; brandNa
           label="Adresa e faqes (slug)"
           required
           from={["brand", "name"]}
-          prefix="/modelet/"
+          prefix="/models/"
           defaultValue={row?.slug}
           hint="Mos e ndrysho pasi modeli është publikuar: lidhjet e vjetra do të prishen."
         />

@@ -2,7 +2,7 @@
 import { siteMedia } from "@/lib/supabase/config";
 const WEB = siteMedia("/nas-images/web");
 
-/** The Brand (/rreth-nesh) and Sport Line (/sport-line) pages (designs "NAS — The Brand", "NAS — Sport Line", Nov 2026). */
+/** The Brand (/about) and Sport Line (/sport-line) pages (designs "NAS — The Brand", "NAS — Sport Line", Nov 2026). */
 export const NAS_PAGES = {
   brand: {
     hero: `${WEB}/concrete-helmet-light.webp`,

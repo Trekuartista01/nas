@@ -45,16 +45,16 @@ const showcase: Record<string, ModelShowcase> = {
     headlight: { x: 21, y: 44 },
     // Only features visible in the photo. Confirm wording with the client.
     hotspots: [
-      { x: 30, y: 12, label: "Xham i lartë", side: "left" },
-      { x: 21, y: 44, label: "Drita LED", side: "left" },
-      { x: 14, y: 83, label: "Frena me disk", side: "left" },
-      { x: 86, y: 74, label: "Motor 125 cc", side: "right" },
+      { x: 30, y: 12, label: "Tall windscreen", side: "left" },
+      { x: 21, y: 44, label: "LED lights", side: "left" },
+      { x: 14, y: 83, label: "Disc brakes", side: "left" },
+      { x: 86, y: 74, label: "125 cc engine", side: "right" },
     ],
     colours: [
-      { name: "E zezë mat", hex: "#1b1c1e" },
+      { name: "Matt black", hex: "#1b1c1e" },
       // Placeholders until the client confirms which colours are in stock (and sends the photos).
-      { name: "[NGJYRA 2]", hex: "#5d6166" },
-      { name: "[NGJYRA 3]", hex: "#d9d9d6" },
+      { name: "[COLOUR 2]", hex: "#5d6166" },
+      { name: "[COLOUR 3]", hex: "#d9d9d6" },
     ],
   },
   // MAX-X 200 / SKY 5 125: their TEMP cut-outs (old photos) were dropped in Dec 2026, see above.

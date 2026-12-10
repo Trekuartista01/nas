@@ -63,7 +63,7 @@ export default function DarkModelCard({
 }) {
   return (
     <Link
-      href={`/modelet/${m.slug}`}
+      href={`/models/${m.slug}`}
       style={cut ? { clipPath: CARD_CUT } : undefined}
       className={`group relative flex flex-col overflow-hidden text-white ${cut ? "bg-black p-4 focus-visible:outline-offset-[-6px]" : "border border-line-3 bg-panel-2 focus-visible:outline-offset-2"} hover:text-white focus-visible:outline-2 focus-visible:outline-white ${className}`}
     >
@@ -122,7 +122,7 @@ export function SeeAllCard({
 }) {
   return (
     <Link
-      href="/modelet"
+      href="/models"
       style={cut ? { clipPath: CARD_CUT } : undefined}
       className={`group relative flex flex-col justify-end overflow-hidden p-6 text-white hover:text-white focus-visible:outline-2 ${cut ? "bg-black pr-16 focus-visible:outline-offset-[-6px]" : "border border-line-3 bg-ink focus-visible:outline-offset-2"} focus-visible:outline-white ${className}`}
     >

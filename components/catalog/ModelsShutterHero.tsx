@@ -25,7 +25,7 @@ const OVERLAP = 0.4;
 const RAIL = 26;
 
 /**
- * /modelet: a closed roller shutter with MODELET sprayed on it, over the lineup. When the page opens
+ * /models: a closed roller shutter with MODELET sprayed on it, over the lineup. When the page opens
  * the door rolls up by itself (`duration`, 1s, after a short `delay`): slat by slat, bottom first, each
  * slat riding up into the one above, then squashing to 0.85 into the drum, and uncovers the lineup
  * (filters + model grid) sitting in its normal place behind it. The door is a fixed overlay that

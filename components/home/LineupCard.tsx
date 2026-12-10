@@ -18,7 +18,7 @@ const DETAILS_OUTLINE =
  * cc, price, and an outlined VIEW DETAILS button. The whole card links to the model page.
  */
 export default function LineupCard({ model: m }: { model: Model }) {
-  const href = `/modelet/${m.slug}`;
+  const href = `/models/${m.slug}`;
   const name = `${m.brand} ${m.name}`;
 
   return (

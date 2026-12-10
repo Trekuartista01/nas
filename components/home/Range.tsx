@@ -125,7 +125,7 @@ export default function Range({ models }: { models: Model[] }) {
               <p className="text-[17px] leading-[1.6] text-body">
                 <T sq="Nga qyteti deri përtej kufijve. Zgjidh NAS-in tënd." en="From the city to beyond the borders. Choose your NAS." />
               </p>
-              <BlockButton href="/modelet" marks={false} className="mt-7">
+              <BlockButton href="/models" marks={false} className="mt-7">
                 <T sq="Shiko modelet" en="See the models" />
               </BlockButton>
             </Rise>

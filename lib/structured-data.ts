@@ -26,7 +26,7 @@ export function dealerSchema() {
           addressCountry: BUSINESS.country,
         },
         ...(BUSINESS.mapsUrl && { hasMap: BUSINESS.mapsUrl }),
-        areaServed: { "@type": "Country", name: "Kosovë" },
+        areaServed: { "@type": "Country", name: "Kosovo" },
         brand: BUSINESS.brands.map((name) => ({ "@type": "Brand", name })),
         sameAs: [BUSINESS.instagram, BUSINESS.facebook].filter(Boolean),
         ...(BUSINESS.openingHours && { openingHours: BUSINESS.openingHours }),

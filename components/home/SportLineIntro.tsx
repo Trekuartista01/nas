@@ -202,7 +202,7 @@ export default function SportLineIntro() {
         {/* Centre image: 9 strips that together form one picture, peeled away one after another. */}
         <div
           role="img"
-          aria-label={t("Motoristi me NAS ADV 125 në shpejtësi natën", "Rider on a NAS ADV 125 at speed at night")}
+          aria-label={t("A rider on the NAS ADV 125 at speed at night", "Rider on a NAS ADV 125 at speed at night")}
           className="absolute left-1/2 top-1/2 z-[2] aspect-[540/620] w-[min(34vw,500px)] -translate-x-1/2 -translate-y-[47%] max-[819px]:w-[72vw]"
         >
           <motion.div aria-hidden style={{ opacity: shadow }} className="absolute inset-0 shadow-[0_50px_140px_rgba(227,6,19,.4)]" />

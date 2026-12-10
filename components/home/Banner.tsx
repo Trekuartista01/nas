@@ -109,7 +109,7 @@ export default function Banner({ heroVideo, grade = "color" }: BannerProps) {
             transition={{ duration: 0.9, ease: EASE, delay: 0.7 }}
             className="mt-7"
           >
-            <BlockButton href="/modelet">
+            <BlockButton href="/models">
               EKSPLORO MODELET
             </BlockButton>
           </motion.div>

@@ -85,7 +85,7 @@ export function ModelRelated({ models }: { models: Model[] }) {
 function RelatedCard({ model: m, image }: { model: Model; image: string }) {
   return (
     <Link
-      href={`/modelet/${m.slug}`}
+      href={`/models/${m.slug}`}
       style={{ clipPath: RELATED_CUT }}
       className="group flex aspect-[390/280] flex-col bg-black p-[7px] text-white shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
     >

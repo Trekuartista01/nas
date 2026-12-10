@@ -100,7 +100,7 @@ export default function BikeFinder({ models, headingAs = "h2" }: { models: Model
   const top = matches[0];
   const others = matches.slice(1, 4);
   const useShort = USES.find((u) => u.id === use)!.short[lang];
-  const budgetText = noLimit ? (lang === "en" ? "No limit" : "Pa limit") : `≤ ${eur(budget)}`;
+  const budgetText = noLimit ? "No limit" : `≤ ${eur(budget)}`;
 
   const advance = () => {
     clearTimeout(timer.current);
@@ -251,7 +251,7 @@ export default function BikeFinder({ models, headingAs = "h2" }: { models: Model
                   </div>
                   <div className="text-sm text-muted">
                     {matches.length}{" "}
-                    <T sq={`${matches.length === 1 ? "model" : "modele"} brenda kësaj shume`} en={`${matches.length === 1 ? "model" : "models"} within this budget`} />
+                    <T sq={`${matches.length === 1 ? "model" : "models"} within this budget`} en={`${matches.length === 1 ? "model" : "models"} within this budget`} />
                   </div>
                 </div>
                 <div>
@@ -372,7 +372,7 @@ export default function BikeFinder({ models, headingAs = "h2" }: { models: Model
                           <span className="text-[28px] font-black">{eur(top.price)}</span>
                         </div>
                         <div className="flex flex-wrap gap-x-5 gap-y-3">
-                          <SlashButton href={`/modelet/${top.slug}`} size="sm">
+                          <SlashButton href={`/models/${top.slug}`} size="sm">
                             <T sq="SHIKO MODELIN" en="SEE THE MODEL" />
                           </SlashButton>
                         </div>
@@ -393,7 +393,7 @@ export default function BikeFinder({ models, headingAs = "h2" }: { models: Model
                               transition={{ duration: 0.5, ease: EASE, delay: 0.1 + i * 0.08 }}
                             >
                               <Link
-                                href={`/modelet/${m.slug}`}
+                                href={`/models/${m.slug}`}
                                 className="flex flex-col gap-1.5 border border-line-2 bg-ink p-3.5 text-white transition-[transform,border-color] duration-500 hover:-translate-y-1.5 hover:border-red hover:text-white"
                               >
                                 <div className="flex justify-between text-[11px] tracking-[0.1em] text-faint">

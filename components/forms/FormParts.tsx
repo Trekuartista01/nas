@@ -51,7 +51,7 @@ export function LeadForm({
         {/* Spam trap: hidden from people and screen readers; bots tend to fill it. */}
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label>
-            Mos e plotëso këtë fushë
+            Leave this field empty
             <input name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
           </label>
         </div>
@@ -63,11 +63,11 @@ export function LeadForm({
         <div className="flex flex-wrap items-center gap-6 sm:col-span-2">
           {look === "block" ? (
             <BlockActionButton type="submit" disabled={pending}>
-              {pending ? "DUKE DËRGUAR…" : submitLabel}
+              {pending ? "SENDING…" : submitLabel}
             </BlockActionButton>
           ) : (
             <SlashActionButton type="submit" disabled={pending}>
-              {pending ? "DUKE DËRGUAR…" : submitLabel}
+              {pending ? "SENDING…" : submitLabel}
             </SlashActionButton>
           )}
           <p
@@ -269,7 +269,7 @@ export function ConsentField() {
           className="mt-0.5 size-5 shrink-0 cursor-pointer accent-red"
         />
         {/* [POLITIKA E PRIVATËSISË]: link the privacy page here once its text is ready. */}
-        <span>Pranoj që NAS të ruajë dhe të përdorë të dhënat e mia vetëm për t’iu përgjigjur kësaj kërkese.</span>
+        <span>I agree that NAS may store and use my details only to respond to this request.</span>
       </label>
       {error && (
         <p id={`${id}-error`} className="mt-1.5 text-[13px] text-[#ff5a52]">
@@ -284,10 +284,10 @@ export function ConsentField() {
 export function ContactFields({ emailRequired = false, phoneRequired = true }: { emailRequired?: boolean; phoneRequired?: boolean }) {
   return (
     <>
-      <TextField name="name" label="Emri dhe mbiemri" required autoComplete="name" maxLength={80} wide />
+      <TextField name="name" label="Full name" required autoComplete="name" maxLength={80} wide />
       <TextField
         name="phone"
-        label="Telefoni"
+        label="Phone"
         type="tel"
         inputMode="tel"
         autoComplete="tel"
@@ -303,7 +303,7 @@ export function ContactFields({ emailRequired = false, phoneRequired = true }: {
         autoComplete="email"
         required={emailRequired}
         maxLength={254}
-        placeholder="email@shembull.com"
+        placeholder="email@example.com"
       />
     </>
   );

@@ -62,9 +62,9 @@ export const serviceSchema = z.object({
   name,
   phone,
   email: optional(email),
-  vehicle: shortText("markën dhe modelin e mjetit"),
+  vehicle: shortText("the vehicle's make and model"),
   plate: optional(shortText("targat", 15)),
-  serviceType: z.enum(Object.keys(SERVICE_TYPES) as [keyof typeof SERVICE_TYPES], { error: "Zgjidh llojin e servisit." }),
+  serviceType: z.enum(Object.keys(SERVICE_TYPES) as [keyof typeof SERVICE_TYPES], { error: "Choose the type of service." }),
   date: appointmentDate,
   message: optional(message),
   consent,
@@ -82,11 +82,11 @@ export const financeSchema = z.object({
   email,
   model: modelSlug,
   deposit: z.preprocess(blankToUndefined, z.coerce
-    .number({ error: "Zgjidh kaparin." })
-    .refine((v) => DEPOSIT_STEPS.includes(v), { error: "Zgjidh kaparin nga lista." })),
+    .number({ error: "Choose a deposit." })
+    .refine((v) => DEPOSIT_STEPS.includes(v), { error: "Choose a deposit from the list." })),
   months: z.preprocess(blankToUndefined, z.coerce
-    .number({ error: "Zgjidh afatin." })
-    .refine((v) => (TERM_OPTIONS as readonly number[]).includes(v), { error: "Zgjidh afatin nga lista." })),
+    .number({ error: "Choose a term." })
+    .refine((v) => (TERM_OPTIONS as readonly number[]).includes(v), { error: "Choose a term from the list." })),
   message: optional(message),
   consent,
 });
@@ -97,19 +97,19 @@ export const contactSchema = z.object({
   name,
   email,
   phone: optional(phone),
-  subject: optional(shortText("temën", 120)),
-  message: message.min(10, { error: "Mesazhi duhet të ketë të paktën 10 shkronja." }),
+  subject: optional(shortText("a subject", 120)),
+  message: message.min(10, { error: "Your message needs at least 10 characters." }),
   consent,
 });
 
 /** Phone number or email in one field (dealer form): either format is accepted. */
 const phoneOrEmail = z
-  .string({ error: "Shkruaj telefonin ose email-in." })
+  .string({ error: "Enter your phone or email." })
   .trim()
-  .min(1, { error: "Shkruaj telefonin ose email-in." })
-  .max(254, { error: "Kjo fushë është shumë e gjatë." })
+  .min(1, { error: "Enter your phone or email." })
+  .max(254, { error: "This field is too long." })
   .refine((v) => email.safeParse(v).success || phone.safeParse(v).success, {
-    error: "Shkruaj një numër telefoni (p.sh. 044 123 456) ose një email të saktë.",
+    error: "Enter a phone number (e.g. 044 123 456) or a valid email.",
   });
 
 /** Homepage "Lead. Don't follow.": a business asking to become a NAS dealer. */

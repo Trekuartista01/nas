@@ -10,7 +10,7 @@ import { productSchema } from "@/lib/structured-data";
 
 /** One-line description for search results, link previews and structured data. */
 export function modelDescription(m: Model): string {
-  return `${m.brand} ${m.name}: ${TYPE_LABEL[m.type].toLowerCase()} ${m.cc} cc, patenta ${m.licence}. Në NAS.`;
+  return `${m.brand} ${m.name}: ${TYPE_LABEL[m.type].toLowerCase()}, ${m.cc} cc, ${m.licence} licence. At NAS.`;
 }
 
 /** Same type first, then the rest. */
@@ -20,7 +20,7 @@ function related(m: Model, all: Model[], count = 3): Model[] {
 }
 
 /**
- * /modelet/[slug] (design: Frame 27764, Nov 2026). Stage with the side cut-out only (no view tabs, Dec 2026), name + colours, the
+ * /models/[slug] (design: Frame 27764, Nov 2026). Stage with the side cut-out only (no view tabs, Dec 2026), name + colours, the
  * specs strip with the price, the tagline and the big media block, SPECS, the feature strips and
  * "You may also like" with the homepage Range cards (ProductDetail + ModelStory + ModelFeatures). Per-model copy and media: data/model-details.ts;
  * cut-out and colours: data/model-showcase.ts. (The earlier ModelShowcase hero was removed with the financing, Nov 2026.)
@@ -37,7 +37,7 @@ export default function SingleModelPage({ model: m, all }: { model: Model; all: 
         data={productSchema({
           name: `${m.brand} ${m.name}`,
           brand: m.brand,
-          path: `/modelet/${m.slug}`,
+          path: `/models/${m.slug}`,
           description: modelDescription(m),
           category: TYPE_LABEL[m.type],
           image: m.image,
@@ -62,7 +62,7 @@ export default function SingleModelPage({ model: m, all }: { model: Model; all: 
         details={
           <>
             <ModelIntro name={`${m.brand} ${m.name}`} tagline={d.tagline} media={d.media ?? DEFAULT_MEDIA} />
-            <SpecsSection groups={modelSpecs(m)} sheetUrl={`/modelet/${m.slug}/broshura.pdf`} />
+            <SpecsSection groups={modelSpecs(m)} sheetUrl={`/models/${m.slug}/brochure.pdf`} />
             <ModelFeatures features={d.features ?? DEFAULT_FEATURES} />
           </>
         }

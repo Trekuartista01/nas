@@ -98,7 +98,7 @@ export default function SportIntro() {
             srcSet={srcset("jpg")}
             sizes="100vw"
             alt={t(
-              "Motoristi me skuterin sportiv NAS në shpejtësi natën, mbi rrugë të lagur, me drita të kuqe që lënë gjurmë pas tij",
+              "A rider on the NAS sport scooter at speed at night on a wet road, red lights trailing behind",
               "A rider on the NAS sport scooter at speed at night on a wet road, red light trails behind",
             )}
             loading="eager"

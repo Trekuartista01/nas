@@ -39,10 +39,10 @@ export default function FinalCta() {
           ))}
         </h2>
         <Reveal delay={0.05}>
-          <p className="mb-9 mt-7 text-[17px] text-muted-2">Gjej makinën që të lëviz.</p>
+          <p className="mb-9 mt-7 text-[17px] text-muted-2">Find the machine that moves you.</p>
         </Reveal>
         <Reveal delay={0.12}>
-          <SlashButton href="/modelet">EKSPLORO MODELET →</SlashButton>
+          <SlashButton href="/models">EXPLORE THE MODELS →</SlashButton>
         </Reveal>
       </div>
     </section>

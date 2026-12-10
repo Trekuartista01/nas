@@ -35,7 +35,7 @@ export default function FormBlock({
           </Tag>
           <div className="max-w-[440px] space-y-4 text-[15px] leading-relaxed text-muted-2">{intro}</div>
           <p className="text-sm text-muted">
-            Më shpejt me telefon:{" "}
+            Faster by phone:{" "}
             <a href={`tel:${BUSINESS.phone}`} className="font-bold text-white hover:text-red">
               {BUSINESS.phoneDisplay}
             </a>

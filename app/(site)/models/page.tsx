@@ -6,16 +6,16 @@ import { getModels } from "@/lib/data/catalog";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Modelet",
+  title: "Models",
   description:
-    "Të gjitha modelet në NAS: motorë dhe skuterë. Filtro sipas llojit, patentës dhe çmimit.",
-  path: "/modelet",
+    "Every model at NAS: motorcycles and scooters. Filter by type, licence and price.",
+  path: "/models",
 });
 
-// The static shell (all models) prerenders; ?kategoria= (homepage cards) and ?kerko= / ?patenta=
+// The static shell (all models) prerenders; ?category= (homepage cards) and ?search= / ?licence=
 // (header search) stream in after.
 // The catalog is cached (lib/data/catalog.ts), so it is part of the prerendered shell.
-export default async function Page({ searchParams }: PageProps<"/modelet">) {
+export default async function Page({ searchParams }: PageProps<"/models">) {
   const models = await getModels();
   return (
     <Suspense fallback={<ModelsPage models={models} />}>
@@ -24,13 +24,13 @@ export default async function Page({ searchParams }: PageProps<"/modelet">) {
   );
 }
 
-async function ModelsWithQuery({ models, searchParams }: Pick<PageProps<"/modelet">, "searchParams"> & { models: Model[] }) {
-  const { kategoria, kerko, patenta } = await searchParams;
+async function ModelsWithQuery({ models, searchParams }: Pick<PageProps<"/models">, "searchParams"> & { models: Model[] }) {
+  const { category: categoryParam, search, licence: licenceParam } = await searchParams;
   const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
-  const category = one(kategoria);
-  const query = one(kerko)?.slice(0, 80);
-  const licence = one(patenta);
-  // The key resets the filters when the header search links here while /modelet is already open.
+  const category = one(categoryParam);
+  const query = one(search)?.slice(0, 80);
+  const licence = one(licenceParam);
+  // The key resets the filters when the header search links here while /models is already open.
   return (
     <ModelsPage
       key={`${category}|${query}|${licence}`}

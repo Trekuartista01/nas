@@ -27,7 +27,7 @@ export default function DealerCta() {
   const [shown, setShown] = useState(false);
 
   return (
-    <section id="dealer" aria-label={t("Bëhu dealer", "Become a dealer")} className="relative scroll-mt-20 bg-panel-2">
+    <section id="dealer" aria-label={t("Become a dealer", "Become a dealer")} className="relative scroll-mt-20 bg-panel-2">
       <div className="container-moto grid items-center gap-12 py-[clamp(90px,10vw,140px)] lg:min-h-svh lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         {/* Phones: lion first */}
         <div className="order-1 mx-auto w-[60%] max-w-[300px] lg:order-2 lg:w-[min(460px,80%)] lg:max-w-none">
@@ -68,8 +68,8 @@ export default function DealerCta() {
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               {/* TODO(client): the contact page was removed (Nov 2026); this goes to the lineup until there is a dealer page. */}
-              <BlockButton href="/modelet" marks={false}>
-                <T sq="Bëhu dealer" en="Become a dealer" />
+              <BlockButton href="/models" marks={false}>
+                <T sq="Become a dealer" en="Become a dealer" />
               </BlockButton>
               {/* TODO(client): confirm the secondary action: "Call 044 155 662" (now) or "Find a showroom". */}
               <ChromeOutlineButton href={`tel:${BUSINESS.phone}`}>

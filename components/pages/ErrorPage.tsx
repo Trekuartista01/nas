@@ -19,18 +19,18 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
   return (
     <StatusScreen
       word="GABIM"
-      eyebrow="GABIM I PAPRITUR"
+      eyebrow="UNEXPECTED ERROR"
       lines={["SOMETHING", "WENT WRONG"]}
       text={
         <>
-          <p>Faqja nuk u ngarkua si duhet. Provo përsëri, dhe nëse problemi vazhdon, na kontakto.</p>
+          <p>The page didn&apos;t load properly. Please try again, and if the problem continues, get in touch.</p>
           {digest && <p className="mt-3 text-xs text-faint">Kodi i gabimit: {digest}</p>}
         </>
       }
       actions={
         <>
-          <SlashActionButton onClick={retry}>PROVO PËRSËRI</SlashActionButton>
-          <GhostButton href="/">FAQJA KRYESORE</GhostButton>
+          <SlashActionButton onClick={retry}>TRY AGAIN</SlashActionButton>
+          <GhostButton href="/">HOME PAGE</GhostButton>
         </>
       }
     />

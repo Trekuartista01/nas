@@ -6,11 +6,11 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "NAS World",
-  description: "Evente, lajme, modele të reja dhe këshilla nga NAS.",
+  description: "Events, news, new models and tips from NAS.",
   path: "/nas-world",
 });
 
-// All posts prerender; the ?lloji= filter streams in after.
+// All posts prerender; the ?type= filter streams in after.
 export default async function Page({ searchParams }: PageProps<"/nas-world">) {
   const posts = await getPosts();
   return (
@@ -21,6 +21,6 @@ export default async function Page({ searchParams }: PageProps<"/nas-world">) {
 }
 
 async function WithQuery({ posts, searchParams }: Pick<PageProps<"/nas-world">, "searchParams"> & { posts: Post[] }) {
-  const { lloji } = await searchParams;
-  return <WorldPage posts={posts} kind={postKindFromQuery(typeof lloji === "string" ? lloji : undefined)} />;
+  const { type } = await searchParams;
+  return <WorldPage posts={posts} kind={postKindFromQuery(typeof type === "string" ? type : undefined)} />;
 }

@@ -1,40 +1,18 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
-import { LANG_KEY } from "@/components/i18n/script";
+import { useCallback } from "react";
 
-/** Site languages: Albanian (default) and English. The choice lives on <html data-lang> and in localStorage. */
+/**
+ * The site is English only (client, Dec 2026). These helpers stay so existing calls compile:
+ * `useLang()` is always "en" and `t(sq, en)` always returns the English.
+ */
 export type Lang = "sq" | "en";
 
-function read(): Lang {
-  return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "sq";
-}
-
-function subscribe(onChange: () => void) {
-  const obs = new MutationObserver(onChange);
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
-  return () => obs.disconnect();
-}
-
-export function setLang(lang: Lang) {
-  const html = document.documentElement;
-  if (lang === "en") html.setAttribute("data-lang", "en");
-  else html.removeAttribute("data-lang");
-  html.lang = lang;
-  try {
-    localStorage.setItem(LANG_KEY, lang);
-  } catch {
-    // Private mode etc.: the switch still works for this visit.
-  }
-}
-
-/** The current language. Albanian while prerendering and hydrating, then the visitor's choice. */
 export function useLang(): Lang {
-  return useSyncExternalStore(subscribe, read, () => "sq");
+  return "en";
 }
 
-/** `t("Mbyll", "Close")`: pick a string for attributes (aria-label, placeholder, alt). For visible text use <T>. */
+/** `t("Mbyll", "Close")` → "Close". */
 export function useT() {
-  const lang = useLang();
-  return useCallback((sq: string, en: string) => (lang === "en" ? en : sq), [lang]);
+  return useCallback((_sq: string, en: string) => en, []);
 }

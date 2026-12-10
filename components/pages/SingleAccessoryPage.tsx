@@ -4,7 +4,7 @@ import { ACCESSORY_CATEGORY_LABEL, ACCESSORY_CATEGORY_WORD, accessoryDescription
 import { productSchema } from "@/lib/structured-data";
 
 // Same photo for every view until the client sends per-angle product shots.
-const VIEW_LABELS = ["Anash", "Përpara", "Prapa", "Detaj"];
+const VIEW_LABELS = ["Side", "Front", "Back", "Detail"];
 
 /** `all`: every published product (for the "related" row), loaded on the server. */
 export default function SingleAccessoryPage({ accessory: a, all }: { accessory: Accessory; all: Accessory[] }) {
@@ -14,7 +14,7 @@ export default function SingleAccessoryPage({ accessory: a, all }: { accessory: 
         data={productSchema({
           name: a.name,
           brand: a.brand,
-          path: `/aksesoret/${a.slug}`,
+          path: `/accessories/${a.slug}`,
           description: accessoryDescription(a),
           category: ACCESSORY_CATEGORY_LABEL[a.category],
           image: a.image,
@@ -31,7 +31,7 @@ export default function SingleAccessoryPage({ accessory: a, all }: { accessory: 
         specs={a.specs}
         price={a.price}
         related={relatedAccessories(a, all).map((r) => ({
-          href: `/aksesoret/${r.slug}`,
+          href: `/accessories/${r.slug}`,
           brand: r.brand,
           name: r.name,
           price: r.price,

@@ -1,12 +1,12 @@
 import { brochurePdf } from "@/lib/brochure";
 import { getModels } from "@/lib/data/catalog";
 
-/** /modelet/[slug]/broshura.pdf: the model's Technical Data sheet as a download. */
+/** /models/[slug]/brochure.pdf: the model's Technical Data sheet as a download. */
 export async function generateStaticParams() {
   return (await getModels()).map((m) => ({ slug: m.slug }));
 }
 
-export async function GET(_req: Request, { params }: RouteContext<"/modelet/[slug]/broshura.pdf">) {
+export async function GET(_req: Request, { params }: RouteContext<"/models/[slug]/brochure.pdf">) {
   const { slug } = await params;
   const model = (await getModels()).find((m) => m.slug === slug);
   if (!model) return new Response("Not found", { status: 404 });

@@ -26,7 +26,7 @@ async function EditModel({ params }: Pick<PageProps<"/admin/modelet/[id]">, "par
         back={{ href: ADMIN_PATHS.models, label: "Modelet" }}
         description={
           row.published ? (
-            <Link href="/modelet" target="_blank" rel="noopener" className="hover:text-white">
+            <Link href="/models" target="_blank" rel="noopener" className="hover:text-white">
               I publikuar · shiko modelet në faqe ↗
             </Link>
           ) : (

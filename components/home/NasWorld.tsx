@@ -41,7 +41,7 @@ export default async function NasWorld() {
         lines={["NAS", "WORLD"]}
         aside={
           <div className="flex items-center gap-5 text-[13px] text-[#cfcfcf]">
-            <span>Ngjarje · Lajme · Komuniteti</span>
+            <span>Events · News · Community</span>
             <Link href="/nas-world" className="hover:text-red">
               Shiko të gjitha →
             </Link>
@@ -62,7 +62,7 @@ export default async function NasWorld() {
         <a href={BUSINESS.instagram} target="_blank" rel="noreferrer" className={`${tileBase} bg-red`}>
           <div className="absolute inset-6 flex flex-col justify-between">
             <span className="text-[11px] font-extrabold tracking-[0.14em]">INSTAGRAM</span>
-            <div className="wide text-[26px] font-black leading-none">NA NDIQ NË INSTAGRAM →</div>
+            <div className="wide text-[26px] font-black leading-none">FOLLOW US ON INSTAGRAM →</div>
           </div>
         </a>
         <SmallTile {...small[2]} />

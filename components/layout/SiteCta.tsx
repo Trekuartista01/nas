@@ -61,7 +61,7 @@ const WORDS: { text: string; stop?: string; className: string }[] = [
  * public page right above the footer (rendered by SiteShell at the end of <main>). Black-and-white
  * front shot of the scooter (public/nas-images/nas-cta-background.png → web/cta-front-*.webp) with a
  * lighter shield shape from the top edge; kicker, headline ("LEAD" chrome with a white stop, "DON'T
- *  FOLLOW." red) above the lion badge and the red BlockButton "Eksploro modelet" → /modelet below it.
+ *  FOLLOW." red) above the lion badge and the red BlockButton "Eksploro modelet" → /models below it.
  * The photo is sized and placed so the badge sits at the exact centre of the section on every screen
  * (width max(100vw, 204.5svh), shifted by the badge position 50.5% / 43.2%), and the text rows sit
  * either side of a spacer as tall as the badge.
@@ -115,7 +115,7 @@ export default function SiteCta() {
           srcSet={srcset()}
           sizes="100vw"
           alt={t(
-            "Pamje nga përpara e skuterit NAS me luanin në mes të dritave",
+            "Front view of the NAS scooter with the lion between the lights",
             "Front view of a NAS scooter with the lion badge between its lights",
           )}
           loading="lazy"
@@ -218,7 +218,7 @@ export default function SiteCta() {
             },
           )}
         >
-          <BlockButton href="/modelet">
+          <BlockButton href="/models">
             <T sq="Eksploro modelet" en="Explore the models" />
           </BlockButton>
         </motion.div>

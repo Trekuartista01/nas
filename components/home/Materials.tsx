@@ -5,7 +5,7 @@ import { NAS_HOME } from "@/data/nas-home";
 export default function Materials() {
   return (
     <HoverColumns
-      label="Materialet"
+      label="Materials"
       variant="tags"
       items={NAS_HOME.materials.map((m) => ({ title: m.title, text: m.tags, image: m.image }))}
     />

@@ -53,7 +53,7 @@ interface ProductDetailProps {
 
 /**
  * Product detail layout (design: NAS Aksesoret Detail Page.png).
- * Built generic so /modelet/[slug] can reuse it with bike views and specs.
+ * Built generic so /models/[slug] can reuse it with bike views and specs.
  */
 export default function ProductDetail({ brand, name, word, views, isNew = false, colours = [], specs, price, related, details }: ProductDetailProps) {
   const lang = useLang();

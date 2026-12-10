@@ -16,7 +16,7 @@ export default function ModelCard({ model }: { model: Model }) {
         </div>
         {model.isNew && (
           <span className="absolute left-3.5 top-3.5 bg-highlight px-2.5 py-1.5 text-[11px] font-black tracking-[0.12em] text-ink">
-            E RE
+            NEW
           </span>
         )}
       </div>
@@ -28,17 +28,17 @@ export default function ModelCard({ model }: { model: Model }) {
         <div className="flex flex-wrap gap-1.5">
           <span className="border border-[#2c2c2c] px-2 py-1 text-[11px] font-bold text-[#cfcfcf]">{model.cc}cc</span>
           <span className="border border-[#2c2c2c] px-2 py-1 text-[11px] font-bold text-[#cfcfcf]">
-            PATENTA {model.licence}
+            {model.licence} LICENCE
           </span>
         </div>
         <div className="mt-auto flex items-baseline justify-between pt-2">
           <div className="text-[26px] font-extrabold">{eur(model.price)}</div>
         </div>
         <Link
-          href={`/modelet/${model.slug}`}
+          href={`/models/${model.slug}`}
           className="btn-sheen bg-red p-3.5 text-center text-xs font-extrabold tracking-[0.1em] text-white transition-[letter-spacing] duration-400 hover:text-white group-hover:tracking-[0.14em]"
         >
-          SHIKO DETAJET
+          SEE DETAILS
         </Link>
       </div>
     </article>

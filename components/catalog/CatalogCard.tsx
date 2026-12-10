@@ -21,7 +21,7 @@ export interface CatalogCardProps {
 const CHROME_OUTLINE =
   "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) 1px, 1px 1px)";
 
-/** Compact grid card for /modelet and /aksesoret (design: NAS Modelet / Aksesoret Page.png). */
+/** Compact grid card for /models and /accessories (design: NAS Modelet / Aksesoret Page.png). */
 export default function CatalogCard({ href, brand, name, meta, price, image, isNew = false, cutout = false }: CatalogCardProps) {
   return (
     // The whole card is one link: the name link stretches over the card (before:inset-0).

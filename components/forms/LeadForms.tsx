@@ -12,12 +12,12 @@ import { MOTION } from "@/lib/motion";
 
 export function ContactForm() {
   return (
-    <LeadForm action={submitContact} label="Na shkruaj" submitLabel="DËRGO MESAZHIN">
-      <TextField name="name" label="Emri dhe mbiemri" required autoComplete="name" maxLength={80} wide />
-      <TextField name="email" label="Email" type="email" inputMode="email" autoComplete="email" required maxLength={254} placeholder="email@shembull.com" />
-      <TextField name="phone" label="Telefoni" type="tel" inputMode="tel" autoComplete="tel" maxLength={25} placeholder="044 123 456" />
-      <TextField name="subject" label="Tema" maxLength={120} wide />
-      <TextArea name="message" label="Mesazhi" required rows={6} />
+    <LeadForm action={submitContact} label="Write to us" submitLabel="SEND MESSAGE">
+      <TextField name="name" label="Full name" required autoComplete="name" maxLength={80} wide />
+      <TextField name="email" label="Email" type="email" inputMode="email" autoComplete="email" required maxLength={254} placeholder="email@example.com" />
+      <TextField name="phone" label="Phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={25} placeholder="044 123 456" />
+      <TextField name="subject" label="Subject" maxLength={120} wide />
+      <TextArea name="message" label="Message" required rows={6} />
       <ConsentField />
     </LeadForm>
   );

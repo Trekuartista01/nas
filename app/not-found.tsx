@@ -3,8 +3,8 @@ import SiteShell from "@/components/layout/SiteShell";
 import NotFoundPage from "@/components/pages/NotFoundPage";
 
 export const metadata: Metadata = {
-  title: "Faqja nuk u gjet",
-  description: "Kjo faqe nuk ekziston ose është zhvendosur. Shiko modelet dhe aksesorët e NAS.",
+  title: "Page not found",
+  description: "This page doesn't exist or has moved. See the NAS models.",
 };
 
 // Renders under the root layout only, so it brings the site chrome itself (same SiteShell as app/(site)).

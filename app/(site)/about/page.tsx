@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "The Brand",
-  description: "NAS: një markë moderne motoçikletash me identitet britanik, e ndërtuar për besim, karakter dhe performancë.",
-  path: "/rreth-nesh",
+  description: "NAS: a modern motorcycle brand with a British identity, built for trust, character and performance.",
+  path: "/about",
 });
 
 export default function Page() {

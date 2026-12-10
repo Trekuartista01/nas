@@ -138,7 +138,7 @@ export default function SportLineFeature() {
               <motion.img
                 src={BIKE}
                 alt={t(
-                  "Skuteri NAS ADV 125 Sport Line, i kuq dhe i zi, mbi një piedestal në studio të errët",
+                  "The red and black NAS ADV 125 Sport Line scooter on a pedestal in a dark studio",
                   "The NAS ADV 125 Sport Line scooter in red and black on a pedestal in a dark studio",
                 )}
                 loading="lazy"
@@ -163,7 +163,7 @@ export default function SportLineFeature() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL (siteMedia) */}
                 <img
                   src={BADGE}
-                  alt={t("Shenja Sport Line mbi bishtin e zi të skuterit", "The Sport Line badge on the scooter's black tail")}
+                  alt={t("The Sport Line badge on the scooter's black tail", "The Sport Line badge on the scooter's black tail")}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-[38%_55%]"

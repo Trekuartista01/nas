@@ -8,9 +8,9 @@ import ErrorPage from "@/components/pages/ErrorPage";
 // Header/Footer are left out on purpose: they may be what failed.
 export default function GlobalError(props: { error: unknown; retry: () => void }) {
   return (
-    <html lang="sq" className={`${publica.variable} antialiased`}>
+    <html lang="en" className={`${publica.variable} antialiased`}>
       <body className="min-h-screen bg-ink font-sans text-white">
-        <title>Gabim — NAS</title>
+        <title>Error — NAS</title>
         <main>
           <ErrorPage {...props} />
         </main>

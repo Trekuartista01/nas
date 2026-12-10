@@ -58,7 +58,7 @@ async function Models() {
                   <Badge tone="amber">E RE</Badge>
                 </span>
               )}
-              <span className="block text-xs text-faint">/modelet/{m.slug}</span>
+              <span className="block text-xs text-faint">/models/{m.slug}</span>
             </Td>
             <Td className="text-muted-2">{VEHICLE_TYPE_LABEL[m.type]}</Td>
             <Td className="tabular-nums text-muted-2">{m.cc}</Td>

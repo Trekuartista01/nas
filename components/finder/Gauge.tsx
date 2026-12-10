@@ -53,7 +53,7 @@ export default function Gauge({ value, max }: { value: number; max: number }) {
 
   return (
     <div className="mx-auto w-full max-w-[380px]">
-      <svg viewBox="0 0 300 166" className="block w-full" role="img" aria-label={t(`${value} nga ${max} modele të përshtaten`, `${value} of ${max} models fit`)}>
+      <svg viewBox="0 0 300 166" className="block w-full" role="img" aria-label={t(`${value} of ${max} models fit`, `${value} of ${max} models fit`)}>
         <path d={ARC} fill="none" stroke="#1f1f1f" strokeWidth={16} />
         <path d={RED_ARC} fill="none" stroke="var(--color-red)" strokeOpacity={0.35} strokeWidth={16} />
         <motion.path

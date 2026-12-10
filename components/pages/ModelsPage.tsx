@@ -39,16 +39,16 @@ const LICENCE_OPTIONS: Option<LicenceFilter>[] = [
 
 const priceMax = (models: Model[]) => Math.max(9000, Math.ceil(Math.max(0, ...models.map((m) => m.price)) / 1000) * 1000);
 
-/** Header search links use ?patenta=AM|A1|A2|A. */
+/** Header search links use ?licence=AM|A1|A2|A. */
 function licenceFromQuery(q?: string): LicenceFilter {
   const up = q?.toUpperCase();
   return LICENCE_OPTIONS.some((o) => o.id === up) ? (up as LicenceFilter) : "all";
 }
 
-/** Homepage category links use ?kategoria=sport|dirt|skuter (ATVs are not in the catalog). */
+/** Links use ?category=motorcycles|scooters (sport and dirt count as motorcycles; ATVs are not in the catalog). */
 function typeFromQuery(q?: string): TypeFilter {
-  if (q === "sport" || q === "dirt" || q === "motore") return "motore";
-  if (q === "skuter") return "skuter";
+  if (q === "motorcycles" || q === "sport" || q === "dirt" || q === "motore") return "motore";
+  if (q === "scooters" || q === "skuter") return "skuter";
   return "all";
 }
 
@@ -67,9 +67,9 @@ export default function ModelsPage({
 }: {
   models: Model[];
   initialCategory?: string;
-  /** ?kerko= from the header search. */
+  /** ?search= from the header search. */
   initialQuery?: string;
-  /** ?patenta= from the header search (AM, A1, A2, A). */
+  /** ?licence= from the header search (AM, A1, A2, A). */
   initialLicence?: string;
 }) {
   const PRICE_MAX = useMemo(() => priceMax(models), [models]);
@@ -131,7 +131,7 @@ export default function ModelsPage({
           onClear={clearFilters}
           render={(m) => (
             <CatalogCard
-              href={`/modelet/${m.slug}`}
+              href={`/models/${m.slug}`}
               brand={m.brand}
               name={m.name}
               meta={`${m.cc} cc`}

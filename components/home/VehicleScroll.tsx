@@ -55,7 +55,7 @@ export default function VehicleScroll({ items }: { items: VehicleCategory[]; sta
   const num = String(active + 1).padStart(2, "0");
 
   return (
-    <section ref={ref} aria-label="Gjej mjetin tënd" className="relative" style={{ height: `${n * PER_CATEGORY * 100}svh` }}>
+    <section ref={ref} aria-label="Find your vehicle" className="relative" style={{ height: `${n * PER_CATEGORY * 100}svh` }}>
       {/* Design: "section i ri". Black side panel (number + category) | full-bleed media. */}
       <div className="sticky top-0 grid h-svh grid-rows-[auto_1fr] overflow-hidden bg-black lg:grid-cols-[26.5%_1fr] lg:grid-rows-1">
         {/* ───── Side panel ───── */}
@@ -116,7 +116,7 @@ export default function VehicleScroll({ items }: { items: VehicleCategory[]; sta
         </div>
 
         {/* ───── Media (full bleed) ───── */}
-        <Link href={item.href} aria-label={`${item.title}: shiko modelet`} tabIndex={-1} className="relative block overflow-hidden bg-[#050505]">
+        <Link href={item.href} aria-label={`${item.title}: see the models`} tabIndex={-1} className="relative block overflow-hidden bg-[#050505]">
           {/* Set for the cut-out fallback: dark shutter wall + floor shade */}
           <div aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(180deg,#0d0d0d_0_22px,#060606_22px_26px)] opacity-80" />
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-[22%] bg-[linear-gradient(180deg,#070707,#030303)]" />

@@ -12,7 +12,7 @@ import T from "@/components/i18n/T";
 import { useLang, useT } from "@/components/i18n/lang";
 import { labelNode as node, labelText as str, type Label } from "@/components/i18n/label";
 
-/* Shared building blocks for the catalog list pages (/modelet, /aksesoret). */
+/* Shared building blocks for the catalog list pages (/models, /accessories). */
 
 
 /** Page title with the giant outlined word behind it. */
@@ -41,7 +41,7 @@ function pieces(node: ReactNode): ReactNode[] {
 }
 
 /**
- * Behind the /modelet shutter (LineupReveal is true/false): wait, then fade in while moving into
+ * Behind the /models shutter (LineupReveal is true/false): wait, then fade in while moving into
  * place, `order` steps after the door is half open. `from`: "below" rises 28px; "left" slides 24px in
  * (the filter column scrolls on its own, and an offset downwards would flash its scrollbar; one to
  * the left never overflows). Elsewhere (null) the piece renders as before, untouched.
@@ -314,7 +314,7 @@ export function CatalogGrid<T>({
   emptyTitle: ReactNode;
   onClear: () => void;
 }) {
-  // Behind the /modelet shutter: the cards wait for the door, then rise in one after another.
+  // Behind the /models shutter: the cards wait for the door, then rise in one after another.
   const reveal = useLineupReveal();
   const gated = reveal !== null;
   if (items.length === 0) {

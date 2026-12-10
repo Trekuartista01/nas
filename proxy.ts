@@ -7,7 +7,11 @@ import { ADMIN_PATHS } from "@/lib/admin/paths";
 import { supabasePublicConfig } from "@/lib/supabase/config";
 
 /**
- * Runs before rendering, for two jobs:
+ * Runs before rendering, for three jobs:
+ *
+ * 0. Old Albanian URLs (before Dec 2026: /modelet, /aksesoret, /brendet, /rreth-nesh, /gjej-motorin,
+ *    ?kategoria=, ?patenta=, ?kerko=, ?lloji=) get a permanent redirect to the English ones, so
+ *    bookmarks, shared links and search results keep working. See legacyRedirect below.
  *
  * 1. Real 404 status for unknown product URLs.
  *    Detail pages read the slug inside <Suspense>, so a page-level notFound() would stream with a 200.
@@ -24,9 +28,9 @@ import { supabasePublicConfig } from "@/lib/supabase/config";
  * (brands have no slug: their URL comes from the name), plus the local fallback list.
  */
 const CATALOGS: Record<string, { table: string; column: "slug" | "name"; local: Set<string> }> = {
-  aksesoret: { table: "accessories", column: "slug", local: new Set(accessories.map((a) => a.slug)) },
-  modelet: { table: "models", column: "slug", local: new Set(models.filter(inPublicCatalog).map((m) => m.slug)) },
-  brendet: { table: "brands", column: "name", local: new Set(brands.map((b) => brandSlug(b.name))) },
+  accessories: { table: "accessories", column: "slug", local: new Set(accessories.map((a) => a.slug)) },
+  models: { table: "models", column: "slug", local: new Set(models.filter(inPublicCatalog).map((m) => m.slug)) },
+  brands: { table: "brands", column: "name", local: new Set(brands.map((b) => brandSlug(b.name))) },
   // Posts exist only in the database; without it the list is empty.
   "nas-world": { table: "posts", column: "slug", local: new Set() },
 };
@@ -84,13 +88,71 @@ async function isKnownSlug(section: Section, slug: string): Promise<boolean | nu
 }
 
 // Any path no route matches renders app/not-found.tsx with a 404 status.
-const NOT_FOUND_PATH = "/__nuk-u-gjet";
+const NOT_FOUND_PATH = "/__not-found";
 const ADMIN_LOGIN_PATH = ADMIN_PATHS.login;
 
-export async function proxy(request: NextRequest) {
-  const [, section, slug, ...rest] = request.nextUrl.pathname.split("/");
+/** Old (Albanian) first path segment → new one. */
+const LEGACY_SECTIONS: Record<string, string> = {
+  modelet: "models",
+  aksesoret: "accessories",
+  brendet: "brands",
+  "rreth-nesh": "about",
+  "gjej-motorin": "find-your-bike",
+};
 
+/** Old query keys → new ones, and old values → new ones where the value changed too. */
+const LEGACY_PARAMS: Record<string, { key: string; values?: Record<string, string> }> = {
+  kategoria: {
+    key: "category",
+    values: {
+      skuter: "scooters",
+      motore: "motorcycles",
+      kaska: "helmets",
+      veshje: "clothing",
+      "doreza-cizme": "gloves-boots",
+      pjese: "parts",
+    },
+  },
+  patenta: { key: "licence" },
+  kerko: { key: "search" },
+  lloji: { key: "type", values: { event: "events", lajme: "news", model: "new-models", keshilla: "tips" } },
+};
+
+/** A permanent redirect for an old Albanian URL, or null when the URL is already current. */
+function legacyRedirect(request: NextRequest): NextResponse | null {
+  const url = request.nextUrl.clone();
+  const parts = url.pathname.split("/");
+  let changed = false;
+
+  const section = LEGACY_SECTIONS[parts[1]];
+  if (section) {
+    parts[1] = section;
+    changed = true;
+  }
+  // /modelet/<slug>/broshura.pdf → /models/<slug>/brochure.pdf
+  if (parts[1] === "models" && parts[3] === "broshura.pdf") {
+    parts[3] = "brochure.pdf";
+    changed = true;
+  }
+  url.pathname = parts.join("/");
+
+  for (const [oldKey, { key, values }] of Object.entries(LEGACY_PARAMS)) {
+    const value = url.searchParams.get(oldKey);
+    if (value === null) continue;
+    url.searchParams.delete(oldKey);
+    url.searchParams.set(key, values?.[value] ?? value);
+    changed = true;
+  }
+  return changed ? NextResponse.redirect(url, 308) : null;
+}
+
+export async function proxy(request: NextRequest) {
+  // Admin URLs stay Albanian (staff only), so they never go through the legacy redirects.
+  const [, section, slug, ...rest] = request.nextUrl.pathname.split("/");
   if (section === "admin") return adminSession(request);
+
+  const legacy = legacyRedirect(request);
+  if (legacy) return legacy;
 
   if (isCatalogSection(section) && slug && rest.length === 0) {
     let decoded = slug;
@@ -158,5 +220,21 @@ function withCookies(target: NextResponse, source: NextResponse): NextResponse {
 }
 
 export const config = {
-  matcher: ["/aksesoret/:slug", "/modelet/:slug", "/brendet/:slug", "/nas-world/:slug", "/admin", "/admin/:path*"],
+  matcher: [
+    "/accessories/:slug",
+    "/models/:slug",
+    "/brands/:slug",
+    "/nas-world",
+    "/nas-world/:slug",
+    "/admin",
+    "/admin/:path*",
+    // Old Albanian URLs, redirected by legacyRedirect.
+    "/modelet",
+    "/modelet/:path*",
+    "/aksesoret",
+    "/aksesoret/:path*",
+    "/brendet/:path*",
+    "/rreth-nesh",
+    "/gjej-motorin",
+  ],
 };

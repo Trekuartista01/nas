@@ -47,7 +47,7 @@ export default function SportLinePage() {
           </Rise>
           <Rise onLoad delay={0.85} className="mt-9">
             <div className="flex flex-wrap justify-center gap-4">
-              <BlockButton href="/modelet">
+              <BlockButton href="/models">
                 <T sq="Shiko modelet" en="See the models" />
               </BlockButton>
               <OutlineBlockButton href={`tel:${BUSINESS.phone}`}>
@@ -60,7 +60,7 @@ export default function SportLinePage() {
 
       {/* ───── The idea ───── */}
       <IdeaSection
-        id="ideja"
+        id="idea"
         kicker={<T sq="IDEJA" en="THE IDEA" />}
         lines={[
           "CONTROL.",
@@ -75,7 +75,7 @@ export default function SportLinePage() {
       </IdeaSection>
 
       {/* ───── The red S ───── */}
-      <section id="s-e-kuqe" className="scroll-mt-20 bg-ink">
+      <section id="red-s" className="scroll-mt-20 bg-ink">
         <div className="container-moto grid items-center gap-12 pb-[clamp(90px,10vw,150px)] md:grid-cols-[1.15fr_1fr] md:gap-16">
           <Rise duration={MOTION.image}>
             <div className="flex aspect-[732/520] items-center justify-center bg-light">
@@ -106,7 +106,7 @@ export default function SportLinePage() {
       </section>
 
       {/* ───── Built from the wordmark ───── */}
-      <section id="specifikat" className="scroll-mt-20 bg-surface-3">
+      <section id="specifics" className="scroll-mt-20 bg-surface-3">
         <SectionLine />
         <div className="container-moto py-[clamp(90px,10vw,150px)]">
           <SectionHead

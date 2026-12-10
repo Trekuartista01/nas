@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/nas-world/[slug]"
   if (!post) return {};
   return pageMetadata({
     title: post.title,
-    description: post.excerpt || `${post.title}: nga NAS World.`,
+    description: post.excerpt || `${post.title}: from NAS World.`,
     path: `/nas-world/${post.slug}`,
     image: post.image ? { url: post.image, alt: post.title } : undefined,
   });

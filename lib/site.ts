@@ -23,24 +23,24 @@ function resolveSiteUrl(): string {
  */
 export const STATIC_PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
-  { path: "/modelet", priority: 0.9 },
-  { path: "/aksesoret", priority: 0.8 },
-  { path: "/gjej-motorin", priority: 0.7 },
+  { path: "/models", priority: 0.9 },
+  { path: "/accessories", priority: 0.8 },
+  { path: "/find-your-bike", priority: 0.7 },
   { path: "/nas-world", priority: 0.6 },
-  { path: "/rreth-nesh", priority: 0.6 },
+  { path: "/about", priority: 0.6 },
   { path: "/sport-line", priority: 0.7 },
 ];
 
 export const SITE_NAME = "NAS";
-export const SITE_TITLE = "NAS — Motorë dhe skuterë";
+export const SITE_TITLE = "NAS — Motorcycles and scooters";
 export const SITE_DESCRIPTION =
-  "NAS: motorë dhe skuterë NAS. Test ride falas dhe pjesë origjinale.";
+  "NAS motorcycles and scooters. Free test rides and genuine parts.";
 
 /** Link-preview defaults (home page and layout). */
 export const OPEN_GRAPH_DEFAULTS = {
   type: "website" as const,
   siteName: SITE_NAME,
-  locale: "sq_AL",
+  locale: "en_GB",
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
 };
@@ -51,7 +51,7 @@ interface PageMetaInput {
   /** Short page title; the layout adds " — NAS". */
   title: string;
   description: string;
-  /** Path of the page, e.g. "/modelet". Becomes the canonical URL (query strings like ?kategoria= are dropped). */
+  /** Path of the page, e.g. "/models". Becomes the canonical URL (query strings like ?category= are dropped). */
   path: string;
   /** Page-specific share image (e.g. the product photo). Without it, app/opengraph-image.tsx is used. */
   image?: { url: string; alt: string };

@@ -21,8 +21,8 @@ const IN_CAT: Record<Exclude<Cat, "all">, VehicleType[]> = {
   atv: ["atv"],
 };
 
-/** Where "Shiko më shumë" goes for each tab (/modelet reads ?kategoria=sport|dirt|skuter). */
-const MORE_HREF: Record<Cat, string> = { all: "/modelet", moto: "/modelet", scooter: "/modelet?kategoria=skuter", atv: "/modelet" };
+/** Where "Shiko më shumë" goes for each tab (/models reads ?category=sport|dirt|skuter). */
+const MORE_HREF: Record<Cat, string> = { all: "/models", moto: "/models", scooter: "/models?category=scooters", atv: "/models" };
 
 /**
  * THE LINEUP (design: Frame 27756). Heading with filter tabs and "Shiko më shumë" on the right,
@@ -35,9 +35,9 @@ export default function Lineup({ models }: { models: Model[] }) {
 
   const tabs = useMemo(() => {
     const all: { id: Cat; label: string }[] = [
-      { id: "all", label: "Të gjitha" },
-      { id: "moto", label: "Motorë" },
-      { id: "scooter", label: "Skuterë" },
+      { id: "all", label: "All" },
+      { id: "moto", label: "Motorcycles" },
+      { id: "scooter", label: "Scooters" },
       { id: "atv", label: "ATVs" },
     ];
     return all.filter((t) => t.id === "all" || models.some((m) => IN_CAT[t.id as Exclude<Cat, "all">].includes(m.type)));
@@ -52,7 +52,7 @@ export default function Lineup({ models }: { models: Model[] }) {
           lines={["THE", "LINEUP"]}
           aside={
             <div className="flex flex-wrap items-center gap-2.5">
-              <div role="group" aria-label="Filtro modelet" className="flex flex-wrap gap-2.5">
+              <div role="group" aria-label="Filter the models" className="flex flex-wrap gap-2.5">
                 {tabs.map((t) => {
                   const active = t.id === cat;
                   return (

@@ -22,13 +22,13 @@ import { createCatalogSearch } from "@/lib/search";
 type CategoryFilter = "all" | AccessoryCategory;
 
 const CATEGORY_OPTIONS: Option<CategoryFilter>[] = [
-  { id: "all", label: "Të gjitha" },
+  { id: "all", label: "All" },
   ...(Object.keys(ACCESSORY_CATEGORY_LABEL) as AccessoryCategory[]).map((id) => ({ id, label: ACCESSORY_CATEGORY_LABEL[id] })),
 ];
 
 function brandOptions(accessories: Accessory[]): Option<string>[] {
   return [
-    { id: "all", label: "Të gjitha" },
+    { id: "all", label: "All" },
     ...Array.from(new Set(accessories.map((a) => a.brand)))
       .sort()
       .map((b) => ({ id: b, label: b })),
@@ -39,9 +39,17 @@ function brandOptions(accessories: Accessory[]): Option<string>[] {
 const PRICE_STEP = 10;
 const priceMax = (accessories: Accessory[]) => Math.max(100, Math.ceil(Math.max(0, ...accessories.map((a) => a.price)) / 100) * 100);
 
-/** Homepage "Gear up" cards and the footer link here with ?kategoria=kaska|veshje|doreza-cizme|pjese. */
+/** Homepage "Gear up" cards and the footer link here with ?category=helmets|veshje|doreza-cizme|pjese. */
+/** URL value (English) → internal category id. */
+const CATEGORY_QUERY: Record<string, AccessoryCategory> = {
+  helmets: "kaska",
+  clothing: "veshje",
+  "gloves-boots": "doreza-cizme",
+  parts: "pjese",
+};
+
 function categoryFromQuery(q?: string): CategoryFilter {
-  return q && Object.hasOwn(ACCESSORY_CATEGORY_LABEL, q) ? (q as AccessoryCategory) : "all";
+  return (q && CATEGORY_QUERY[q]) || "all";
 }
 
 /** `accessories`: the published products, loaded on the server (lib/data/catalog.ts). */
@@ -78,16 +86,16 @@ export default function AccessoriesPage({ accessories, initialCategory }: { acce
 
   return (
     <>
-      <CatalogHero title="AKSESORËT" />
+      <CatalogHero title="ACCESSORIES" />
       <CatalogLayout
         filters={
           <>
-            <SearchField value={query} onChange={setQuery} label="Kërko aksesorin" />
-            <FilterGroup title="LLOJI">
-              <InlineSelect options={CATEGORY_OPTIONS} value={category} onChange={setCategory} label="Lloji" />
+            <SearchField value={query} onChange={setQuery} label="Search accessories" />
+            <FilterGroup title="TYPE">
+              <InlineSelect options={CATEGORY_OPTIONS} value={category} onChange={setCategory} label="Type" />
             </FilterGroup>
             <FilterGroup title="BRANDS">
-              <InlineSelect options={BRAND_OPTIONS} value={brand} onChange={setBrand} label="Marka" />
+              <InlineSelect options={BRAND_OPTIONS} value={brand} onChange={setBrand} label="Brand" />
             </FilterGroup>
             <PriceRange value={maxPrice} max={PRICE_MAX} step={PRICE_STEP} onChange={setMaxPrice} />
             <ClearFilters onClick={clearFilters} />
@@ -95,7 +103,7 @@ export default function AccessoriesPage({ accessories, initialCategory }: { acce
         }
         toolbar={
           <>
-            <ResultCount count={shown.length} noun="produkte" />
+            <ResultCount count={shown.length} noun="products" />
             <SortSelect options={SORT_OPTIONS} value={sort} onChange={setSort} />
           </>
         }
@@ -103,11 +111,11 @@ export default function AccessoriesPage({ accessories, initialCategory }: { acce
         <CatalogGrid
           items={shown}
           getKey={(a) => a.slug}
-          emptyTitle="ASNJË PRODUKT"
+          emptyTitle="NO PRODUCTS"
           onClear={clearFilters}
           render={(a) => (
             <CatalogCard
-              href={`/aksesoret/${a.slug}`}
+              href={`/accessories/${a.slug}`}
               brand={a.brand}
               name={a.name}
               meta={a.meta}

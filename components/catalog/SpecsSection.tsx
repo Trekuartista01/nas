@@ -6,7 +6,7 @@ import T from "@/components/i18n/T";
 /**
  * SPECS on a model page (design: Frame 27764). Big italic title with an outlined echo behind it,
  * then one card per group: red top bar ending in two slanted marks, group title, label/value rows.
- * `sheetUrl`: the spec brochure PDF (/modelet/[slug]/broshura.pdf), downloaded from the button
+ * `sheetUrl`: the spec brochure PDF (/models/[slug]/brochure.pdf), downloaded from the button
  * on the right of the title. Left out = no button.
  */
 export default function SpecsSection({ groups, sheetUrl }: { groups: PageSpecGroup[]; sheetUrl?: string }) {

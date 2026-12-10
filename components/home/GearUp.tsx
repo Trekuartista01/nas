@@ -13,7 +13,7 @@ export default function GearUp() {
             <p className="max-w-[320px] text-[15px] leading-normal text-muted">
               Kaska, veshje dhe aksesorë origjinalë — gjithçka që të duhet para se të ndezësh motorin.
             </p>
-            <Link href="/aksesoret" className="whitespace-nowrap text-[13px] text-[#cfcfcf] hover:text-red">
+            <Link href="/accessories" className="whitespace-nowrap text-[13px] text-[#cfcfcf] hover:text-red">
               Shiko të gjitha aksesorët →
             </Link>
           </div>

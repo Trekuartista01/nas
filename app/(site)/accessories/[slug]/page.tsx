@@ -16,20 +16,20 @@ async function findAccessory(slug: string) {
   return { all, accessory: all.find((a) => a.slug === slug) };
 }
 
-export async function generateMetadata({ params }: PageProps<"/aksesoret/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/accessories/[slug]">): Promise<Metadata> {
   const { accessory: a } = await findAccessory((await params).slug);
   if (!a) return {};
   return pageMetadata({
     title: `${a.name} · ${ACCESSORY_CATEGORY_LABEL[a.category]}`,
     description: accessoryDescription(a),
-    path: `/aksesoret/${a.slug}`,
+    path: `/accessories/${a.slug}`,
     image: a.image ? { url: a.image, alt: `${a.brand} ${a.name}` } : undefined,
   });
 }
 
 // Reading the URL (`params`) happens inside <Suspense>, so navigation stays instant (Next 16 Cache Components).
 // Every known slug is still prerendered via generateStaticParams; the skeleton only shows for unknown URLs.
-export default function Page({ params }: PageProps<"/aksesoret/[slug]">) {
+export default function Page({ params }: PageProps<"/accessories/[slug]">) {
   return (
     <Suspense fallback={<ProductDetailSkeleton />}>
       <AccessoryContent params={params} />
@@ -37,7 +37,7 @@ export default function Page({ params }: PageProps<"/aksesoret/[slug]">) {
   );
 }
 
-async function AccessoryContent({ params }: Pick<PageProps<"/aksesoret/[slug]">, "params">) {
+async function AccessoryContent({ params }: Pick<PageProps<"/accessories/[slug]">, "params">) {
   const { all, accessory } = await findAccessory((await params).slug);
   if (!accessory) notFound();
   return <SingleAccessoryPage accessory={accessory} all={all} />;

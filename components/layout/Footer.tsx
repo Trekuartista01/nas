@@ -19,30 +19,30 @@ type Item = { label: ReactNode; href: string | null };
 const COLUMNS: { key: string; head: Item; links: Item[] }[] = [
   {
     key: "models",
-    head: { label: <T sq="Modelet" en="Models" />, href: "/modelet" },
+    head: { label: <T sq="Modelet" en="Models" />, href: "/models" },
     links: [
-      { label: <T sq="Motorë" en="Motorcycles" />, href: "/modelet?kategoria=motore" },
-      { label: <T sq="Skuterë" en="Scooters" />, href: "/modelet?kategoria=skuter" },
+      { label: <T sq="Motorë" en="Motorcycles" />, href: "/models?category=motorcycles" },
+      { label: <T sq="Skuterë" en="Scooters" />, href: "/models?category=scooters" },
       // The catalog is sorted newest first by default.
-      { label: <T sq="Të rejat" en="New arrivals" />, href: "/modelet" },
+      { label: <T sq="Të rejat" en="New arrivals" />, href: "/models" },
     ],
   },
   {
     key: "sport",
     head: { label: "Sport line", href: "/sport-line" },
     links: [
-      { label: "The idea", href: "/sport-line#ideja" },
-      { label: "The Red S", href: "/sport-line#s-e-kuqe" },
-      { label: "Specifics", href: "/sport-line#specifikat" },
+      { label: "The idea", href: "/sport-line#idea" },
+      { label: "The Red S", href: "/sport-line#red-s" },
+      { label: "Specifics", href: "/sport-line#specifics" },
     ],
   },
   {
     key: "brand",
-    head: { label: <T sq="Brendi" en="The Brand" />, href: "/rreth-nesh" },
+    head: { label: <T sq="Brendi" en="The Brand" />, href: "/about" },
     links: [
-      { label: "The Lion", href: "/rreth-nesh#luani" },
-      { label: "The vision", href: "/rreth-nesh#vizioni" },
-      { label: "Trust", href: "/rreth-nesh#vlerat" },
+      { label: "The Lion", href: "/about#lion" },
+      { label: "The vision", href: "/about#vision" },
+      { label: "Trust", href: "/about#values" },
     ],
   },
   {

@@ -18,7 +18,7 @@ export default function NotFoundPage() {
       }
       actions={
         <>
-          <SlashButton href="/modelet">
+          <SlashButton href="/models">
             <T sq="SHIKO MODELET" en="SEE THE MODELS" />
           </SlashButton>
           <GhostButton href="/">

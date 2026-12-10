@@ -7,8 +7,6 @@ import { useEffect, useState, Suspense } from "react";
 import { TbMenu2, TbX } from "react-icons/tb";
 import Logo from "@/components/ui/Logo";
 import { BlockButton } from "@/components/ui/Buttons";
-import T from "@/components/i18n/T";
-import LangToggle from "@/components/i18n/LangToggle";
 import { useT } from "@/components/i18n/lang";
 
 /**
@@ -18,13 +16,13 @@ import { useT } from "@/components/i18n/lang";
  * The search button that was here went with this design (components/layout/HeaderSearch.tsx is kept).
  */
 const NAV = [
-  { href: "/modelet", label: <T sq="MODELET" en="MODELS" /> },
-  { href: "/sport-line", label: <T sq="SPORT LINE" en="SPORT LINE" /> },
-  { href: "/rreth-nesh", label: <T sq="BRENDI" en="THE BRAND" /> },
+  { href: "/models", label: "MODELS" },
+  { href: "/sport-line", label: "SPORT LINE" },
+  { href: "/about", label: "THE BRAND" },
 ];
 
-// The contact page was removed (Nov 2026): the header CTA goes to the lineup. The SQ | EN switch sits next to it.
-const CTA = { href: "/modelet", label: <T sq="Shiko modelet" en="See the models" /> };
+// The contact page was removed (Nov 2026): the header CTA goes to the lineup. English only (Dec 2026).
+const CTA = { href: "/models", label: "See the models" };
 
 /**
  * Desktop links with the current page underlined. The URL isn't known while prerendering pages
@@ -81,48 +79,65 @@ export default function Header() {
     const onWide = () => mq.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     mq.addEventListener("change", onWide);
+    // Pause the videos playing behind the menu (hero, Sport Line). Nobody sees them, it saves battery, and on iOS Safari
+    // a playing video's layer can be repainted over the menu for a frame. Only the ones we paused are resumed.
+    const paused = Array.from(document.querySelectorAll<HTMLVideoElement>("main video")).filter((v) => !v.paused);
+    paused.forEach((v) => v.pause());
     return () => {
       html.style.overflow = prev;
+      paused.forEach((v) => void v.play().catch(() => {}));
       window.removeEventListener("keydown", onKey);
       mq.removeEventListener("change", onWide);
     };
   }, [open]);
 
   return (
-    // Also transparent while a full-screen pinned video sets `data-nav-clear` on <html> (Sport Line), unless the menu is open.
-    <header
-      data-solid={solid || open}
-      data-open={open}
-      className="sticky top-0 z-50 border-b border-line-3 bg-[rgba(12,12,12,.85)] backdrop-blur-md transition-[background-color,border-color,backdrop-filter] duration-500 ease-nas [html:has([data-hero-under-nav])_&]:data-[solid=false]:border-transparent [html:has([data-hero-under-nav])_&]:data-[solid=false]:bg-transparent [html:has([data-hero-under-nav])_&]:data-[solid=false]:backdrop-blur-none [html[data-nav-clear]_&]:data-[open=false]:border-transparent [html[data-nav-clear]_&]:data-[open=false]:bg-transparent [html[data-nav-clear]_&]:data-[open=false]:backdrop-blur-none"
-    >
-      <nav className="container-moto flex h-[76px] items-center gap-6 lg:h-20" aria-label={t("Navigimi kryesor", "Main navigation")}>
-        <Logo />
+    <>
+      {/* Also transparent while a full-screen pinned video sets `data-nav-clear` on <html> (Sport Line), unless the menu is open. */}
+      <header
+        data-solid={solid || open}
+        data-open={open}
+        className="sticky top-0 z-50 border-b border-line-3 bg-[rgba(12,12,12,.85)] backdrop-blur-md transition-[background-color,border-color] duration-500 ease-nas data-[open=true]:bg-ink [html:has([data-hero-under-nav])_&]:data-[solid=false]:border-transparent [html:has([data-hero-under-nav])_&]:data-[solid=false]:bg-transparent [html:has([data-hero-under-nav])_&]:data-[solid=false]:backdrop-blur-none [html[data-nav-clear]_&]:data-[open=false]:border-transparent [html[data-nav-clear]_&]:data-[open=false]:bg-transparent [html[data-nav-clear]_&]:data-[open=false]:backdrop-blur-none"
+      >
+        <nav className="container-moto flex h-[76px] items-center gap-6 lg:h-20" aria-label={t("Navigimi kryesor", "Main navigation")}>
+          <Logo />
 
-        <Suspense fallback={<NavLinks pathname="" />}>
-          <LiveNavLinks />
-        </Suspense>
+          <Suspense fallback={<NavLinks pathname="" />}>
+            <LiveNavLinks />
+          </Suspense>
 
-        <div className="ml-auto flex items-center gap-3 lg:ml-0">
-          <LangToggle />
-          <span className="hidden sm:block">
-            <BlockButton href={CTA.href} marks={false}>
-              {CTA.label}
-            </BlockButton>
-          </span>
-          <button
-            type="button"
-            className="flex size-11 items-center justify-center lg:hidden"
-            aria-label={open ? t("Mbyll menunë", "Close menu") : t("Hap menunë", "Open menu")}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <TbX size={24} aria-hidden /> : <TbMenu2 size={24} aria-hidden />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile menu: fills the screen under the bar (top-full: the header's backdrop-filter makes it the containing block). */}
+          <div className="ml-auto flex items-center gap-3 lg:ml-0">
+              <span className="hidden sm:block">
+              <BlockButton href={CTA.href} marks={false}>
+                {CTA.label}
+              </BlockButton>
+            </span>
+            <button
+              type="button"
+              className="flex size-11 items-center justify-center lg:hidden"
+              aria-label={open ? t("Mbyll menunë", "Close menu") : t("Hap menunë", "Open menu")}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={open ? "close" : "menu"}
+                  className="flex"
+                  initial={{ opacity: 0, rotate: open ? -90 : 90 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: open ? 90 : -90 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  {open ? <TbX size={24} aria-hidden /> : <TbMenu2 size={24} aria-hidden />}
+                </motion.span>
+              </AnimatePresence>
+            </button>
+          </div>
+        </nav>
+      </header>
+      {/* Mobile menu: fills the screen under the bar. A fixed sibling of the header on its own layer, NOT a child: inside the
+          blurred header, iOS Safari dropped it for a frame whenever the header's layer was repainted (Dec 2026). */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -131,7 +146,7 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="absolute inset-x-0 top-full h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-ink lg:hidden"
+            className="fixed inset-x-0 top-[76px] z-40 h-[calc(100dvh-76px)] transform-gpu overflow-y-auto overscroll-contain border-t border-line bg-ink will-change-[opacity] lg:hidden"
           >
             {/* Links and CTA centred on the screen, both ways. */}
             <div className="container-moto flex min-h-full flex-col items-center justify-center gap-12 py-10 text-center">
@@ -164,6 +179,6 @@ export default function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

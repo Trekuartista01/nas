@@ -98,7 +98,7 @@ export default function ChromeLion({ className = "" }: { className?: string }) {
       onAnimationComplete={() => setEntered(true)}
     >
       <div ref={tiltEl} className="relative aspect-[760/922] w-full will-change-transform [transform-style:preserve-3d]">
-        <div role="img" aria-label="NAS: emblema e luanit" style={MASK} className="absolute inset-0">
+        <div role="img" aria-label="NAS: the lion emblem" style={MASK} className="absolute inset-0">
           <motion.div style={{ backgroundPosition: bands }} className="chrome absolute inset-0" />
           {/* Scroll / cursor-linked glint (desktop) */}
           <motion.div style={{ backgroundPosition: sweep }} className={`glint absolute inset-0 ${live ? "" : "hidden"}`} />

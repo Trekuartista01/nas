@@ -17,17 +17,17 @@ async function findBrand(slug: string) {
   return { brand, models };
 }
 
-export async function generateMetadata({ params }: PageProps<"/brendet/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/brands/[slug]">): Promise<Metadata> {
   const { brand } = await findBrand((await params).slug);
   if (!brand) return {};
   return pageMetadata({
     title: brand.name,
-    description: `${brand.name} në NAS: modelet dhe test ride.`,
-    path: `/brendet/${brandSlug(brand.name)}`,
+    description: `${brand.name} at NAS: models and test rides.`,
+    path: `/brands/${brandSlug(brand.name)}`,
   });
 }
 
-export default function Page({ params }: PageProps<"/brendet/[slug]">) {
+export default function Page({ params }: PageProps<"/brands/[slug]">) {
   return (
     <Suspense fallback={<div className="min-h-[60vh]" aria-hidden />}>
       <BrandContent params={params} />
@@ -35,7 +35,7 @@ export default function Page({ params }: PageProps<"/brendet/[slug]">) {
   );
 }
 
-async function BrandContent({ params }: Pick<PageProps<"/brendet/[slug]">, "params">) {
+async function BrandContent({ params }: Pick<PageProps<"/brands/[slug]">, "params">) {
   const { brand, models } = await findBrand((await params).slug);
   if (!brand) notFound();
   return <SingleBrandPage brand={brand} models={models} />;

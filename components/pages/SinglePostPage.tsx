@@ -47,7 +47,7 @@ export default function SinglePostPage({ post, all }: { post: Post; all: Post[] 
         <section className="border-t border-[#1c1c1c] bg-surface">
           <div className="container-moto py-20">
             <h2 className="headline mb-10 text-[clamp(32px,4vw,56px)]">
-              MË SHUMË<span className="text-red">.</span>
+              MORE<span className="text-red">.</span>
             </h2>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {more.map((p, i) => (

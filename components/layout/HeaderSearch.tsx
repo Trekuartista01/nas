@@ -12,7 +12,7 @@ import { createCatalogSearch, normalize } from "@/lib/search";
 /** The model fields the header needs (SiteShell sends only these to every page). */
 export type SearchModel = Pick<Model, "slug" | "brand" | "name" | "type" | "cc" | "licence" | "price" | "isNew" | "image">;
 
-/** Types link to /modelet pre-filtered (same ?kategoria= values the models page reads). Only types with models are offered. */
+/** Types link to /models pre-filtered (same ?category= values the models page reads). Only types with models are offered. */
 const CATEGORIES: { id: string; label: string; hint: string; types: VehicleType[] }[] = [
   { id: "motore", label: "MOTORË", hint: "Sport dhe enduro", types: ["sport", "dirt"] },
   { id: "skuter", label: "SKUTERË", hint: "Për qytetin", types: ["scooter"] },
@@ -28,7 +28,7 @@ type Item =
 /**
  * Header search: a bar that grows across the navbar plus a suggestions panel under the header.
  * Empty: categories, licences and the new models. Typing: matching categories and models (same
- * forgiving search as /modelet). Enter with nothing highlighted shows every result on /modelet.
+ * forgiving search as /models). Enter with nothing highlighted shows every result on /models.
  */
 export default function HeaderSearch({ models, onClose }: { models: SearchModel[]; onClose: (restoreFocus: boolean) => void }) {
   const router = useRouter();
@@ -48,21 +48,21 @@ export default function HeaderSearch({ models, onClose }: { models: SearchModel[
 
     const categories = CATEGORIES.filter((c) => models.some((m) => c.types.includes(m.type))).filter(
       (c) => !q || found.some((m) => c.types.includes(m.type)) || normalize(c.label).startsWith(normalize(q)),
-    ).map<Item>((c) => ({ kind: "category", id: `c-${c.id}`, href: `/modelet?kategoria=${c.id}`, label: c.label, hint: c.hint }));
+    ).map<Item>((c) => ({ kind: "category", id: `c-${c.id}`, href: `/models?category=${c.id}`, label: c.label, hint: c.hint }));
 
     const licences = LICENCES.filter((l) => !q || tokens.includes(l.toLowerCase())).map<Item>((l) => ({
       kind: "licence",
       id: `l-${l}`,
-      href: `/modelet?patenta=${l}`,
+      href: `/models?licence=${l}`,
       label: `PATENTA ${l}`,
     }));
 
     const shownModels = (q ? found : [...models.filter((m) => m.isNew), ...models.filter((m) => !m.isNew)]).slice(0, q ? 6 : 4);
-    const modelItems = shownModels.map<Item>((m) => ({ kind: "model", id: `m-${m.slug}`, href: `/modelet/${m.slug}`, model: m }));
+    const modelItems = shownModels.map<Item>((m) => ({ kind: "model", id: `m-${m.slug}`, href: `/models/${m.slug}`, model: m }));
 
     const all: Item = q
-      ? { kind: "all", id: "all", href: `/modelet?kerko=${encodeURIComponent(q)}`, label: `Shiko të gjitha rezultatet për “${q}”` }
-      : { kind: "all", id: "all", href: "/modelet", label: "Shiko të gjitha modelet" };
+      ? { kind: "all", id: "all", href: `/models?search=${encodeURIComponent(q)}`, label: `Shiko të gjitha rezultatet për “${q}”` }
+      : { kind: "all", id: "all", href: "/models", label: "Shiko të gjitha modelet" };
 
     return [...categories, ...licences, ...modelItems, all];
   }, [search, models, q]);

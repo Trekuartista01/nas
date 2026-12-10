@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Sport Line",
-  description: "NAS Sport Line: linja e performancës. S-ja e kuqe shënon çdo model të ndërtuar për një ngasje më agresive.",
+  description: "NAS Sport Line: the performance line. The red S marks every model built for a more aggressive ride.",
   path: "/sport-line",
 });
 

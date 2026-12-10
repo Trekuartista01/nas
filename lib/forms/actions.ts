@@ -24,20 +24,20 @@ import type { FormState } from "@/lib/forms/state";
  */
 
 const SUCCESS: Record<FormKind, string> = {
-  offer: "Faleminderit! Kërkesa për ofertë u dërgua. Do të të kontaktojmë së shpejti.",
-  testRide: "Faleminderit! Kërkesa për test ride u dërgua. Do të të telefonojmë për ta konfirmuar orarin.",
-  service: "Faleminderit! Kërkesa për servis u dërgua. Do të të telefonojmë për ta konfirmuar terminin.",
-  finance: "Faleminderit! Aplikimi u dërgua. Do të të kontaktojmë me detajet e financimit.",
-  contact: "Faleminderit! Mesazhi u dërgua. Do të përgjigjemi sa më shpejt.",
-  dealer: "Faleminderit! Kërkesa u dërgua. Ekipi ynë do të të kontaktojë me gamën dhe kushtet e partneritetit.",
-  newsletter: "Faleminderit! U regjistrove për ofertat tona.",
+  offer: "Thank you! Your quote request has been sent. We'll be in touch soon.",
+  testRide: "Thank you! Your test ride request has been sent. We'll call you to confirm the time.",
+  service: "Thank you! Your service request has been sent. We'll call you to confirm the appointment.",
+  finance: "Thank you! Your application has been sent. We'll contact you with the financing details.",
+  contact: "Thank you! Your message has been sent. We'll reply as soon as we can.",
+  dealer: "Thank you! Your request has been sent. Our team will contact you about the range and partnership terms.",
+  newsletter: "Thank you! You're signed up for our offers.",
 };
 
-const FAILED = `Dërgimi dështoi. Provo përsëri pak më vonë, ose na telefono në ${BUSINESS.phoneDisplay}.`;
-const INVALID = "Kontrollo fushat e shënuara më poshtë.";
-const NOT_HUMAN = "Verifikimi i sigurisë nuk kaloi. Provo përsëri.";
+const FAILED = `Sending failed. Please try again later, or call us on ${BUSINESS.phoneDisplay}.`;
+const INVALID = "Please check the highlighted fields below.";
+const NOT_HUMAN = "The security check didn't pass. Please try again.";
 const tooMany = (minutes: number) =>
-  `Ke dërguar shumë kërkesa. Provo përsëri pas ${minutes} ${minutes === 1 ? "minute" : "minutash"}, ose na telefono në ${BUSINESS.phoneDisplay}.`;
+  `You've sent too many requests. Please try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}, or call us on ${BUSINESS.phoneDisplay}.`;
 
 /** Longest value kept from any single field (the schemas set tighter limits per field). */
 const MAX_VALUE_LENGTH = 4000;

@@ -3,15 +3,16 @@ import { CatalogHero } from "@/components/catalog/CatalogParts";
 import Reveal from "@/components/ui/Reveal";
 import type { Post } from "@/lib/data/catalog";
 
-/** Filter tabs (?lloji=…). Same kinds as the admin's post types. */
-export const POST_KINDS: { id: Post["kind"]; label: string }[] = [
-  { id: "event", label: "Evente" },
-  { id: "lajme", label: "Lajme" },
-  { id: "model", label: "Modele të reja" },
-  { id: "keshilla", label: "Këshilla" },
+/** Filter tabs (?type=…). Same kinds as the admin's post types. */
+export const POST_KINDS: { id: Post["kind"]; query: string; label: string }[] = [
+  { id: "event", query: "events", label: "Events" },
+  { id: "lajme", query: "news", label: "News" },
+  { id: "model", query: "new-models", label: "New models" },
+  { id: "keshilla", query: "tips", label: "Tips" },
 ];
 
-export const postKindFromQuery = (q?: string): Post["kind"] | undefined => POST_KINDS.find((k) => k.id === q)?.id;
+/** ?type=events|news|new-models|tips → the post kind stored in the database. */
+export const postKindFromQuery = (q?: string): Post["kind"] | undefined => POST_KINDS.find((k) => k.query === q)?.id;
 
 const dateFormat = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Belgrade", day: "2-digit", month: "2-digit", year: "numeric" });
 export const formatPostDate = (iso?: string) => (iso ? dateFormat.format(new Date(iso)) : undefined);
@@ -41,18 +42,18 @@ export function PostCard({ post, large = false }: { post: Post; large?: boolean 
 /** /nas-world: events, news, new models and tips (Admin → Postimet). */
 export default function WorldPage({ posts, kind }: { posts: Post[]; kind?: Post["kind"] }) {
   const shown = kind ? posts.filter((p) => p.kind === kind) : posts;
-  const tabs = [{ id: undefined, label: "Të gjitha" }, ...POST_KINDS];
+  const tabs = [{ id: undefined, query: undefined, label: "All" }, ...POST_KINDS];
   return (
     <>
       <CatalogHero title="WORLD" />
       <section className="container-moto pb-28">
-        <nav aria-label="Lloji i postimeve" className="mb-10 flex flex-wrap gap-2">
+        <nav aria-label="Post type" className="mb-10 flex flex-wrap gap-2">
           {tabs.map((t) => {
             const active = t.id === kind;
             return (
               <Link
                 key={t.label}
-                href={t.id ? `/nas-world?lloji=${t.id}` : "/nas-world"}
+                href={t.query ? `/nas-world?type=${t.query}` : "/nas-world"}
                 aria-current={active ? "page" : undefined}
                 className={`min-h-10 border px-4 py-2.5 text-xs font-bold tracking-[0.1em] transition-colors ${
                   active ? "border-red bg-red text-white" : "border-line-2 text-muted-2 hover:border-white hover:text-white"
@@ -65,8 +66,8 @@ export default function WorldPage({ posts, kind }: { posts: Post[]; kind?: Post[
         </nav>
         {shown.length === 0 ? (
           <div className="border border-dashed border-line-2 px-6 py-16 text-center">
-            <p className="text-lg font-bold">Së shpejti.</p>
-            <p className="mt-2 text-[15px] text-muted">Eventet, lajmet dhe këshillat e para po vijnë. Ndiqna në Instagram ndërkohë.</p>
+            <p className="text-lg font-bold">Coming soon.</p>
+            <p className="mt-2 text-[15px] text-muted">The first events, news and tips are on their way. Follow us on Instagram in the meantime.</p>
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

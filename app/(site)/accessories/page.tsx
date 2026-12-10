@@ -6,15 +6,15 @@ import { getAccessories } from "@/lib/data/catalog";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Aksesorët",
+  title: "Accessories",
   description:
-    "Kaska, veshje, dorëza, çizme dhe pjesë për motorin tënd në NAS. Filtro sipas llojit, markës dhe çmimit.",
-  path: "/aksesoret",
+    "Helmets, clothing, gloves, boots and parts for your bike at NAS. Filter by type, brand and price.",
+  path: "/accessories",
 });
 
-// The static shell (all products) prerenders; ?kategoria= from the homepage cards streams in after.
+// The static shell (all products) prerenders; ?category= from the homepage cards streams in after.
 // The catalog is cached (lib/data/catalog.ts), so it is part of the prerendered shell.
-export default async function Page({ searchParams }: PageProps<"/aksesoret">) {
+export default async function Page({ searchParams }: PageProps<"/accessories">) {
   const accessories = await getAccessories();
   return (
     <Suspense fallback={<AccessoriesPage accessories={accessories} />}>
@@ -26,7 +26,7 @@ export default async function Page({ searchParams }: PageProps<"/aksesoret">) {
 async function AccessoriesWithQuery({
   accessories,
   searchParams,
-}: Pick<PageProps<"/aksesoret">, "searchParams"> & { accessories: Accessory[] }) {
-  const { kategoria } = await searchParams;
-  return <AccessoriesPage accessories={accessories} initialCategory={typeof kategoria === "string" ? kategoria : undefined} />;
+}: Pick<PageProps<"/accessories">, "searchParams"> & { accessories: Accessory[] }) {
+  const { category } = await searchParams;
+  return <AccessoriesPage accessories={accessories} initialCategory={typeof category === "string" ? category : undefined} />;
 }

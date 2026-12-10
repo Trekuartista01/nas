@@ -151,7 +151,7 @@ export function SuggestField({ suggestions, defaultValue, maxLength, ...base }: 
 }
 
 /**
- * Slug (the address of the page, /modelet/<slug>). "Krijo nga emri" fills it from other fields
+ * Slug (the address of the page, /models/<slug>). "Krijo nga emri" fills it from other fields
  * of the same form, e.g. brand + name → "nas-max-x-125".
  */
 export function SlugField({ defaultValue, from, prefix, ...base }: BaseProps & { defaultValue?: string | null; from: string[]; prefix: string }) {

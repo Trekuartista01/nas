@@ -1,5 +1,5 @@
 /**
- * Search synonym groups for the catalog (/modelet, /aksesoret).
+ * Search synonym groups for the catalog (/models, /accessories).
  *
  * Each item is tagged with group ids; every word in a tagged group then finds that item.
  * Write terms in any form: accents, case, hyphens and spaces are normalised away

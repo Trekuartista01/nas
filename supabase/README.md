@@ -17,7 +17,7 @@ This creates the tables, the Row Level Security rules, the audit log, the form r
 
 Run `npm run db:seed-sql`, then paste the generated `supabase/seed.sql` into the SQL Editor and click **Run**.
 
-It inserts the brands, models, accessories and hero video the site shows today, all published. It is safe to run again, because rows that already exist are skipped.
+It inserts the brands, models and hero video the site shows today, all published. It is safe to run again, because rows that already exist are skipped.
 
 ## 4. Create the admin account
 

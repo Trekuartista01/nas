@@ -29,5 +29,4 @@ export const LEAD_STATUS_LABEL: Record<string, string> = {
 };
 
 export const VEHICLE_TYPE_LABEL: Record<string, string> = { sport: "Sport", dirt: "Dirt / enduro", scooter: "Skuter", atv: "ATV" };
-export const ACCESSORY_CATEGORY_ADMIN_LABEL: Record<string, string> = { kaska: "Kaska", veshje: "Veshje", "doreza-cizme": "Doreza & çizme", pjese: "Pjesë" };
 export const POST_KIND_LABEL: Record<string, string> = { event: "Event", lajme: "Lajme", model: "Model i ri", keshilla: "Këshilla" };

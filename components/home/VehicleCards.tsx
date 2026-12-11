@@ -20,7 +20,6 @@ export interface CategoryStats {
  * - the other cards fade to grey so the open one leads;
  * - live numbers (models, lowest price, licence range) from the catalog, never made up;
  * - on phones, a swipeable row of full-width cards instead of a stack.
- * Gear up (accessories) keeps the plain CategoryCards.
  */
 export default function VehicleCards({ items, stats }: { items: VehicleCategory[]; stats: Record<string, CategoryStats> }) {
   return (

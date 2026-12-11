@@ -10,7 +10,6 @@ import {
   optionalText,
   requiredMediaPath,
   slug,
-  tagList,
   text,
 } from "@/lib/admin/fields";
 
@@ -21,7 +20,6 @@ import {
 
 export const VEHICLE_TYPES = ["sport", "dirt", "scooter", "atv"] as const;
 export const LICENCES = ["AM", "A1", "A2", "A"] as const;
-export const ACCESSORY_CATEGORIES = ["kaska", "veshje", "doreza-cizme", "pjese"] as const;
 export const POST_KINDS = ["event", "lajme", "model", "keshilla"] as const;
 export const LEAD_KINDS = ["offer", "testRide", "service", "finance", "contact"] as const;
 export const LEAD_STATUSES = ["new", "contacted", "closed"] as const;
@@ -39,34 +37,6 @@ export const modelSchema = z.object({
   price,
   is_new: checkbox,
   image_path: mediaPath,
-  sort,
-  published: checkbox,
-});
-
-const spec = z.object({
-  value: z.string().trim().min(1, { error: "Specifikimet: plotëso vlerën." }).max(30),
-  unit: z.string().trim().max(15),
-  label: z.string().trim().min(1, { error: "Specifikimet: plotëso emërtimin." }).max(30),
-});
-
-const colour = z.object({
-  name: z.string().trim().min(1, { error: "Ngjyrat: plotëso emrin." }).max(40),
-  hex: z.string().regex(/^#[0-9a-fA-F]{6}$/, { error: "Ngjyrat: kodi duhet të jetë si #0a0a0a." }),
-});
-
-export const accessorySchema = z.object({
-  slug,
-  brand: text("markën", 60),
-  name: text("emrin", 80),
-  category: choice(ACCESSORY_CATEGORIES, "Zgjidh kategorinë."),
-  price,
-  is_new: checkbox,
-  image_path: mediaPath,
-  cutout: checkbox,
-  meta: optionalText("përshkrimin e shkurtër", 80),
-  tags: tagList,
-  specs: jsonArray(spec, 12, "Specifikimet"),
-  colours: jsonArray(colour, 12, "Ngjyrat"),
   sort,
   published: checkbox,
 });

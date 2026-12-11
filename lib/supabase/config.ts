@@ -24,7 +24,7 @@ export function supabaseConfigured(): boolean {
 }
 
 export const STORAGE_BUCKETS = {
-  /** Photos: models, accessories, brands, posts. 5 MB, jpeg/png/webp/avif. */
+  /** Photos: models, brands, posts. 5 MB, jpeg/png/webp/avif. */
   media: "media",
   /** Hero video + poster. 50 MB, mp4/webm. */
   videos: "videos",

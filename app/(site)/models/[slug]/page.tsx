@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/models/[slug]">):
   });
 }
 
-// Same pattern as /accessories/[slug]: params are read inside <Suspense>; known slugs are prerendered,
+// Params are read inside <Suspense>; known slugs are prerendered,
 // unknown ones get a real 404 from proxy.ts.
 export default function Page({ params }: PageProps<"/models/[slug]">) {
   return (

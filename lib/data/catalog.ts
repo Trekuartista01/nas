@@ -1,17 +1,13 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { accessories as localAccessories, type Accessory } from "@/data/accessories";
 import { brands as localBrands, heroVideo as localHero, worldTiles as localWorld, type Brand, type HeroSlide } from "@/data/home";
 import { inPublicCatalog, models as localModels, type Model } from "@/data/models";
 import {
-  ACCESSORY_COLUMNS,
   MODEL_COLUMNS,
   POST_COLUMNS,
-  toAccessory,
   toBrand,
   toModel,
   toSlide,
-  type AccessoryRow,
   type BannerSlideRow,
   type BrandRow,
   type HeroVideoRow,
@@ -32,7 +28,6 @@ import { createPublicClient } from "@/lib/supabase/public";
  */
 export const CACHE_TAGS = {
   models: "models",
-  accessories: "accessories",
   brands: "brands",
   posts: "posts",
   hero: "hero",
@@ -56,21 +51,6 @@ export async function getModels(): Promise<Model[]> {
 
 export async function getModel(slug: string): Promise<Model | undefined> {
   return (await getModels()).find((m) => m.slug === slug);
-}
-
-export async function getAccessories(): Promise<Accessory[]> {
-  "use cache";
-  cacheTag(CACHE_TAGS.accessories);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return localAccessories;
-  const { data, error } = await db.from("accessories").select(ACCESSORY_COLUMNS).eq("published", true).order("sort").order("created_at");
-  if (error) fail("accessories", error);
-  return (data as AccessoryRow[]).map(toAccessory);
-}
-
-export async function getAccessory(slug: string): Promise<Accessory | undefined> {
-  return (await getAccessories()).find((a) => a.slug === slug);
 }
 
 export async function getBrands(): Promise<Brand[]> {

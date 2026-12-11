@@ -1,6 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { accessories } from "@/data/accessories";
 import { brands, brandSlug } from "@/data/home";
 import { inPublicCatalog, models, type Model } from "@/data/models";
 import { ADMIN_PATHS } from "@/lib/admin/paths";
@@ -9,7 +8,7 @@ import { supabasePublicConfig } from "@/lib/supabase/config";
 /**
  * Runs before rendering, for three jobs:
  *
- * 0. Old Albanian URLs (before Dec 2026: /modelet, /aksesoret, /brendet, /rreth-nesh, /gjej-motorin,
+ * 0. Old Albanian URLs (before Dec 2026: /modelet, /brendet, /rreth-nesh, /gjej-motorin,
  *    ?kategoria=, ?patenta=, ?kerko=, ?lloji=) get a permanent redirect to the English ones, so
  *    bookmarks, shared links and search results keep working. See legacyRedirect below.
  *
@@ -28,7 +27,6 @@ import { supabasePublicConfig } from "@/lib/supabase/config";
  * (brands have no slug: their URL comes from the name), plus the local fallback list.
  */
 const CATALOGS: Record<string, { table: string; column: "slug" | "name"; local: Set<string> }> = {
-  accessories: { table: "accessories", column: "slug", local: new Set(accessories.map((a) => a.slug)) },
   models: { table: "models", column: "slug", local: new Set(models.filter(inPublicCatalog).map((m) => m.slug)) },
   brands: { table: "brands", column: "name", local: new Set(brands.map((b) => brandSlug(b.name))) },
   // Posts exist only in the database; without it the list is empty.
@@ -91,10 +89,12 @@ async function isKnownSlug(section: Section, slug: string): Promise<boolean | nu
 const NOT_FOUND_PATH = "/__not-found";
 const ADMIN_LOGIN_PATH = ADMIN_PATHS.login;
 
+/** Accessories were dropped (Dec 2026): their old and new URLs go to the models page. */
+const REMOVED_SECTIONS = new Set(["accessories", "aksesoret"]);
+
 /** Old (Albanian) first path segment → new one. */
 const LEGACY_SECTIONS: Record<string, string> = {
   modelet: "models",
-  aksesoret: "accessories",
   brendet: "brands",
   "rreth-nesh": "about",
   "gjej-motorin": "find-your-bike",
@@ -107,10 +107,6 @@ const LEGACY_PARAMS: Record<string, { key: string; values?: Record<string, strin
     values: {
       skuter: "scooters",
       motore: "motorcycles",
-      kaska: "helmets",
-      veshje: "clothing",
-      "doreza-cizme": "gloves-boots",
-      pjese: "parts",
     },
   },
   patenta: { key: "licence" },
@@ -122,6 +118,11 @@ const LEGACY_PARAMS: Record<string, { key: string; values?: Record<string, strin
 function legacyRedirect(request: NextRequest): NextResponse | null {
   const url = request.nextUrl.clone();
   const parts = url.pathname.split("/");
+  if (REMOVED_SECTIONS.has(parts[1])) {
+    url.pathname = "/models";
+    url.search = "";
+    return NextResponse.redirect(url, 308);
+  }
   let changed = false;
 
   const section = LEGACY_SECTIONS[parts[1]];
@@ -221,7 +222,8 @@ function withCookies(target: NextResponse, source: NextResponse): NextResponse {
 
 export const config = {
   matcher: [
-    "/accessories/:slug",
+    "/accessories",
+    "/accessories/:path*",
     "/models/:slug",
     "/brands/:slug",
     "/nas-world",

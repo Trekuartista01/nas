@@ -1,6 +1,6 @@
 import type { Copy } from "@/lib/i18n";
 
-/** Sorting shared by the catalog list pages (/models, /accessories). */
+/** Sorting shared by the catalog list pages (/models). */
 export type CatalogSort = "newest" | "price-asc" | "price-desc";
 
 export const SORT_OPTIONS: { id: CatalogSort; label: Copy }[] = [

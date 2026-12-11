@@ -19,7 +19,7 @@ const BAD_ID: AdminFormState = { status: "error", message: "Element i panjohur."
 const validId = (id: unknown): id is string => uuid.safeParse(id).success;
 const optionalId = (id: unknown) => (id === undefined || id === null || id === "" ? undefined : id);
 
-// Accessories, brands and posts left the admin (Nov 2026): only models are edited here now.
+// Brands and posts left the admin (Nov 2026), accessories were dropped (Dec 2026): only models are edited here now.
 type AdminTable = Extract<ContentTable, "models">;
 const TABLE_TAG: Record<AdminTable, CacheTag> = { models: CACHE_TAGS.models };
 const TABLE_LIST: Record<AdminTable, string> = { models: ADMIN_PATHS.models };

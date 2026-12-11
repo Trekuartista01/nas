@@ -12,7 +12,7 @@ import T from "@/components/i18n/T";
 import { useLang, useT } from "@/components/i18n/lang";
 import { labelNode as node, labelText as str, type Label } from "@/components/i18n/label";
 
-/* Shared building blocks for the catalog list pages (/models, /accessories). */
+/* Shared building blocks for the catalog list pages (/models). */
 
 
 /** Page title with the giant outlined word behind it. */

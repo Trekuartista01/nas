@@ -17,7 +17,7 @@ import type { CacheTag } from "@/lib/data/catalog";
  */
 
 /** Tables the admin may write to. Server actions only ever pass one of these constants. */
-export type ContentTable = "models" | "accessories" | "brands" | "posts";
+export type ContentTable = "models" | "brands" | "posts";
 
 const MAX_VALUE_LENGTH = 25_000;
 
@@ -50,7 +50,7 @@ export const INVALID: AdminFormState = { status: "error", message: "Kontrollo fu
 /** Turn a database error into something the admin can act on. Details go to the server log only. */
 export function dbError(error: PostgrestError, what: string): AdminFormState {
   if (error.code === "23505") {
-    // unique violation: slug (models, accessories, posts) or name (brands)
+    // unique violation: slug (models, posts) or name (brands)
     const field = error.message.includes("name") ? "name" : "slug";
     return {
       status: "error",

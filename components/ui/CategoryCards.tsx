@@ -13,7 +13,7 @@ export interface CategoryCardItem {
 }
 
 /**
- * Cards that widen on hover (design: `.cat`). Shared by Find your vehicle and Gear up.
+ * Cards that widen on hover (design: `.cat`). Used by Find your vehicle.
  */
 export default function CategoryCards({ items, height = 560 }: { items: CategoryCardItem[]; height?: number }) {
   return (

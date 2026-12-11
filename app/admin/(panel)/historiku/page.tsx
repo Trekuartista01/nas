@@ -9,7 +9,6 @@ export const metadata: Metadata = { title: "Historiku", description: "Kush ndrys
 
 const ENTITY: Record<string, string> = {
   models: "Model",
-  accessories: "Aksesor",
   brands: "Brend",
   posts: "Postim",
   hero_video: "Video e bannerit",

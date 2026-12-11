@@ -24,7 +24,6 @@ function resolveSiteUrl(): string {
 export const STATIC_PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/models", priority: 0.9 },
-  { path: "/accessories", priority: 0.8 },
   { path: "/find-your-bike", priority: 0.7 },
   { path: "/nas-world", priority: 0.6 },
   { path: "/about", priority: 0.6 },

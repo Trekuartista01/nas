@@ -6,7 +6,7 @@ import { inputClass } from "@/components/admin/fields";
 import { buttonClass } from "@/components/admin/ui";
 
 /**
- * Editable list of small rows (accessory specs, colours, hero video shots), stored as a JSON
+ * Editable list of small rows (hero video shots), stored as a JSON
  * array in one hidden input. The server validates the JSON again (lib/admin/schemas.ts).
  */
 

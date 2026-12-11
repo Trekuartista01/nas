@@ -4,7 +4,7 @@ import { createContext, useContext } from "react";
 
 /**
  * Whether the lineup behind the /models shutter may show itself yet.
- * null = no shutter on this page (e.g. /accessories): the catalog animates in as soon as it mounts.
+ * null = no shutter on this page: the catalog animates in as soon as it mounts.
  * false / true = waiting behind the closed door / the door is half open: ease in now.
  */
 export const LineupReveal = createContext<boolean | null>(null);

@@ -78,44 +78,6 @@ export const vehicleCategories: VehicleCategory[] = [
   // ATVs removed from the catalog (Nov 2026).
 ];
 
-export const accessoryCategories: CategoryCardItem[] = [
-  {
-    num: "01",
-    title: "HELMETS",
-    count: "[XX] PRODUKTE",
-    description: "Full-face, modular and open-face — all certified.",
-    photoLabel: "[HELMET PHOTO]",
-    image: siteMedia("/images/nas-acc-helmets.jpg"),
-    href: "/accessories?category=helmets",
-  },
-  {
-    num: "02",
-    title: "APPAREL",
-    count: "[XX] PRODUKTE",
-    description: "Jackets, trousers and suits with armour.",
-    photoLabel: "[JACKET PHOTO]",
-    image: siteMedia("/images/nas-acc-apparel.jpg"),
-    href: "/accessories?category=clothing",
-  },
-  {
-    num: "03",
-    title: "GLOVES & BOOTS",
-    count: "[XX] PRODUKTE",
-    description: "Gloves and boots for summer, winter and off-road.",
-    photoLabel: "[GLOVES PHOTO]",
-    image: siteMedia("/images/nas-acc-gloves-boots.jpg"),
-    href: "/accessories?category=gloves-boots",
-  },
-  {
-    num: "04",
-    title: "BIKE PARTS",
-    count: "[XX] PRODUKTE",
-    description: "Top cases, bags, locks, covers and genuine parts.",
-    photoLabel: "[ACCESSORIES PHOTO]",
-    image: siteMedia("/images/nas-acc-parts.jpg"),
-    href: "/accessories?category=parts",
-  },
-];
 
 /** NAS World tiles — photos from the dealer Instagram, titles still placeholders. */
 export const worldTiles = {

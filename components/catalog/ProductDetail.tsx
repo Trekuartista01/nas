@@ -245,7 +245,7 @@ export function ProductDetailSkeleton() {
   return (
     <div aria-hidden>
       {/* Same box as ProductStage (full screen under the header). */}
-      <div className="aspect-[4/3] w-full bg-surface md:aspect-auto md:h-[calc(100svh-76px)] md:min-h-[540px] lg:h-[calc(100svh-80px)]" />
+      <div className="w-full bg-surface portrait:aspect-[4/3] landscape:h-[calc(100svh-76px)] landscape:min-h-[260px] lg:landscape:h-[calc(100svh-80px)]" />
       <div className="container-moto pt-12 lg:pt-16">
       <div className="h-10 w-48 bg-surface" />
       <div className="mt-10 h-[104px] border border-line" />

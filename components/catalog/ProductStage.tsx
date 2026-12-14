@@ -13,14 +13,17 @@ interface ProductStageProps {
 }
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
-/** Drawn width of a 2.4:1 photo covering the stage: the wider of the screen and 2.4 × the stage height. */
-const SIZES = "max(100vw, calc((100vh - 76px) * 2.4))";
+/** Drawn width of a 2.4:1 photo covering the stage: portrait = 4:3 box (0.75 × 2.4 = 1.8 × the width); landscape = the wider of the screen and 2.4 × the stage height. */
+const SIZES = "(orientation: portrait) 180vw, max(100vw, calc((100vh - 76px) * 2.4))";
 
 /**
  * Full-screen stage at the top of a model page (Dec 2026, panel design image 97): the client's studio
  * photos fill the screen under the header; the panel on the left switches the view (SIDE / FRONT /
  * BACK / DETAIL) and its last tab, 360°, plays the turntable video. A view with several photos gets
- * arrows and a counter at the bottom. Phones: a 4:3 stage with the tabs in a row under it.
+ * arrows and a counter at the bottom. Laid out by ORIENTATION, not width: landscape screens (desktops,
+ * landscape tablets and phones) get the full-screen stage with the panel on the left; portrait screens
+ * (phones, portrait tablets) a 4:3 stage with the tabs in a row under it, since filling a tall screen
+ * would crop the bike at both ends.
  * Reduced motion: no crossfade, the video does not autoplay (controls instead).
  */
 export default function ProductStage({ title, stage, isNew = false }: ProductStageProps) {
@@ -61,7 +64,7 @@ export default function ProductStage({ title, stage, isNew = false }: ProductSta
 
   return (
     <section aria-label={`${title}, photos`} className="relative bg-ink">
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#e9e9e9] md:aspect-auto md:h-[calc(100svh-76px)] md:min-h-[540px] lg:h-[calc(100svh-80px)]">
+      <div className="relative w-full overflow-hidden bg-[#e9e9e9] portrait:aspect-[4/3] landscape:h-[calc(100svh-76px)] landscape:min-h-[260px] lg:landscape:h-[calc(100svh-80px)]">
         <AnimatePresence initial={false}>
           <motion.div
             key={isVideo ? "video" : image?.src}
@@ -103,11 +106,11 @@ export default function ProductStage({ title, stage, isNew = false }: ProductSta
           </motion.div>
         </AnimatePresence>
 
-        {/* View panel (design image 97): left, centred on desktop. */}
+        {/* View panel (design image 97): left, centred, on landscape screens. */}
         <div
           role="tablist"
           aria-label="Product views"
-          className="absolute left-6 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-4 md:flex lg:left-14"
+          className="absolute left-3 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-2 landscape:flex md:left-6 md:gap-4 lg:left-14"
         >
           {tabs.map((label, i) => (
             <TabButton key={label} label={label} active={i === tab} onClick={() => pick(i)} />
@@ -115,14 +118,14 @@ export default function ProductStage({ title, stage, isNew = false }: ProductSta
         </div>
 
         {images.length > 1 && (
-          <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 bg-ink/85 backdrop-blur-sm md:bottom-8">
-            <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="grid size-11 place-items-center transition-colors hover:bg-red">
+          <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 bg-ink/85 backdrop-blur-sm sm:bottom-4 md:bottom-8">
+            <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="grid size-9 place-items-center transition-colors hover:bg-red sm:size-11">
               <FiChevronLeft className="size-5" />
             </button>
-            <span aria-live="polite" className="min-w-[64px] text-center text-[13px] tabular-nums tracking-[0.12em]">
+            <span aria-live="polite" className="min-w-[56px] text-center text-[12px] sm:min-w-[64px] sm:text-[13px] tabular-nums tracking-[0.12em]">
               {String(shot + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
             </span>
-            <button type="button" onClick={() => step(1)} aria-label="Next photo" className="grid size-11 place-items-center transition-colors hover:bg-red">
+            <button type="button" onClick={() => step(1)} aria-label="Next photo" className="grid size-9 place-items-center transition-colors hover:bg-red sm:size-11">
               <FiChevronRight className="size-5" />
             </button>
           </div>
@@ -131,8 +134,8 @@ export default function ProductStage({ title, stage, isNew = false }: ProductSta
         {isNew && <span className="absolute right-4 top-4 z-10 bg-red px-3 py-1 text-[11px] font-semibold sm:right-6 lg:right-14 lg:top-8">NEW</span>}
       </div>
 
-      {/* Phones: the same tabs in a row under the stage. */}
-      <div role="tablist" aria-label="Product views" className="container-moto flex flex-wrap gap-2 pt-4 md:hidden">
+      {/* Portrait screens: the same tabs in a row under the stage. */}
+      <div role="tablist" aria-label="Product views" className="container-moto flex flex-wrap gap-2 pt-4 landscape:hidden">
         {tabs.map((label, i) => (
           <TabButton key={label} label={label} active={i === tab} onClick={() => pick(i)} compact />
         ))}
@@ -149,7 +152,7 @@ function TabButton({ label, active, onClick, compact = false }: { label: string;
       aria-selected={active}
       onClick={onClick}
       className={`border text-white uppercase transition-colors ${
-        compact ? "min-h-11 flex-1 px-3 text-[13px]" : "h-[46px] w-[118px] text-[17px]"
+        compact ? "min-h-11 flex-1 px-3 text-[13px]" : "h-9 w-24 text-[13px] md:h-[46px] md:w-[118px] md:text-[17px]"
       } ${active ? "border-red bg-red" : "border-[#5a5a5a] bg-ink/90 hover:border-white"}`}
     >
       {label}

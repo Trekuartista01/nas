@@ -49,13 +49,15 @@ interface ProductDetailProps {
   related: RelatedProduct[];
   /** Extra sections between the specs strip and the related row (models: the SPECS section). */
   details?: ReactNode;
+  /** Replaces the stage (photo + view tabs) at the top, e.g. the full-screen ProductStage on model pages. */
+  stage?: ReactNode;
 }
 
 /**
  * Product detail layout (design: NAS detail page).
  * Built generic so /models/[slug] can reuse it with bike views and specs.
  */
-export default function ProductDetail({ brand, name, word, views, isNew = false, colours = [], specs, price, related, details }: ProductDetailProps) {
+export default function ProductDetail({ brand, name, word, views, isNew = false, colours = [], specs, price, related, details, stage }: ProductDetailProps) {
   const lang = useLang();
   const t = useT();
   const [view, setView] = useState(0);
@@ -68,6 +70,7 @@ export default function ProductDetail({ brand, name, word, views, isNew = false,
       {(
       <>
       {/* ───── Stage ───── */}
+      {stage ?? (
       <section className="relative overflow-hidden">
         <div
           aria-hidden
@@ -131,9 +134,10 @@ export default function ProductDetail({ brand, name, word, views, isNew = false,
           )}
         </div>
       </section>
+      )}
 
       {/* ───── Name, colour, specs ───── */}
-      <section className="container-moto pb-24">
+      <section className={`container-moto pb-24 ${stage ? "pt-12 lg:pt-16" : ""}`}>
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <div className="text-lg uppercase text-muted">{brand}</div>
@@ -239,10 +243,13 @@ export default function ProductDetail({ brand, name, word, views, isNew = false,
 /** Same-height placeholder for the stage while the product streams in (avoids a layout jump). */
 export function ProductDetailSkeleton() {
   return (
-    <div aria-hidden className="container-moto">
-      <div className="min-h-[420px] sm:min-h-[520px] lg:min-h-[600px]" />
+    <div aria-hidden>
+      {/* Same box as ProductStage (full screen under the header). */}
+      <div className="aspect-[4/3] w-full bg-surface md:aspect-auto md:h-[calc(100svh-76px)] md:min-h-[540px] lg:h-[calc(100svh-80px)]" />
+      <div className="container-moto pt-12 lg:pt-16">
       <div className="h-10 w-48 bg-surface" />
       <div className="mt-10 h-[104px] border border-line" />
+      </div>
     </div>
   );
 }

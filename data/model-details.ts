@@ -42,6 +42,8 @@ export interface ModelDetails {
   media?: { video?: string; poster?: string; image?: string };
   /** The full-width strips after SPECS (the design has three). */
   features?: ModelFeature[];
+  /** Full-screen stage photos + 360° video. Missing = SHOWCASE_STAGE (the shared studio set). */
+  stage?: ModelStage;
 }
 
 const DETAIL = siteMedia("/detail-images/web");
@@ -86,6 +88,57 @@ export const DEFAULT_MEDIA: NonNullable<ModelDetails["media"]> = { image: `${DET
  * (Unsplash; originals in public/detail-images).
  */
 export const DEFAULT_RELATED_IMAGES = [`${DETAIL}/related-1.webp`, `${DETAIL}/related-2.webp`, `${DETAIL}/related-3.webp`];
+
+/** One photo on the full-screen stage. `srcSet` lets the browser pick the 1600 or 3200 copy (2.4:1). */
+export interface StageImage {
+  src: string;
+  srcSet?: string;
+  /** What the photo shows, for the alt text, e.g. "front, three-quarter left". */
+  alt: string;
+}
+
+/** A tab of the stage panel: one or more photos, stepped through with the arrows. */
+export interface StageView {
+  label: string;
+  images: StageImage[];
+}
+
+/** The model page stage: photo tabs plus the 360° turntable video as the last tab. */
+export interface ModelStage {
+  views: StageView[];
+  video?: { src: string; poster?: string };
+}
+
+const SHOW = siteMedia("/showcase-images/web");
+const shot = (name: string, alt: string): StageImage => ({
+  src: `${SHOW}/${name}-3200.webp`,
+  srcSet: `${SHOW}/${name}-1600.webp 1600w, ${SHOW}/${name}-3200.webp 3200w`,
+  alt,
+});
+const crop = (name: string, alt: string): StageImage => ({ src: `${SHOW}/${name}.webp`, alt });
+
+/**
+ * The client's studio turntable set (Dec 2026, public/showcase-images; web copies by
+ * scripts/showcase-images.mjs). It shows ONE green scooter and is used on every model page until
+ * each model has its own set: then give that model `stage` in `details` above.
+ * DETAIL = crops of the same photos (the set has no close-ups yet).
+ */
+export const SHOWCASE_STAGE: ModelStage = {
+  views: [
+    { label: "SIDE", images: [shot("side-left", "left side"), shot("side-right", "right side")] },
+    { label: "FRONT", images: [shot("front", "front"), shot("front-left", "front, three-quarter left"), shot("front-right", "front, three-quarter right")] },
+    { label: "BACK", images: [shot("back", "back"), shot("back-left", "back, three-quarter left"), shot("back-right", "back, three-quarter right")] },
+    {
+      label: "DETAIL",
+      images: [crop("detail-headlight", "headlights"), crop("detail-front-wheel", "front wheel and brake"), crop("detail-rear", "tail light and number plate")],
+    },
+  ],
+  video: { src: siteMedia("/videos/showcase-360-wide.mp4"), poster: siteMedia("/videos/showcase-360-wide-poster.jpg") },
+};
+
+export function getModelStage(slug: string): ModelStage {
+  return details[slug]?.stage ?? SHOWCASE_STAGE;
+}
 
 export function getModelDetails(slug: string): ModelDetails {
   return details[slug] ?? {};

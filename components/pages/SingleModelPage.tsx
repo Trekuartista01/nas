@@ -1,9 +1,10 @@
 import ModelFeatures from "@/components/catalog/ModelFeatures";
 import { ModelIntro, ModelRelated } from "@/components/catalog/ModelStory";
 import ProductDetail from "@/components/catalog/ProductDetail";
+import ProductStage from "@/components/catalog/ProductStage";
 import SpecsSection from "@/components/catalog/SpecsSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { DEFAULT_FEATURES, DEFAULT_MEDIA, getModelDetails, MODEL_VIEW_LABEL } from "@/data/model-details";
+import { DEFAULT_FEATURES, DEFAULT_MEDIA, getModelDetails, getModelStage, MODEL_VIEW_LABEL } from "@/data/model-details";
 import { getShowcase } from "@/data/model-showcase";
 import { modelSpecs, modelSpecValue, TYPE_LABEL, type Model } from "@/data/models";
 import { productSchema } from "@/lib/structured-data";
@@ -20,7 +21,7 @@ function related(m: Model, all: Model[], count = 3): Model[] {
 }
 
 /**
- * /models/[slug] (design: Frame 27764, Nov 2026). Stage with the side cut-out only (no view tabs, Dec 2026), name + colours, the
+ * /models/[slug] (design: Frame 27764, Nov 2026). Full-screen ProductStage (studio photos + 360° video, view panel on the left, Dec 2026), name + colours, the
  * specs strip with the price, the tagline and the big media block, SPECS, the feature strips and
  * "You may also like" with the homepage Range cards (ProductDetail + ModelStory + ModelFeatures). Per-model copy and media: data/model-details.ts;
  * cut-out and colours: data/model-showcase.ts. (The earlier ModelShowcase hero was removed with the financing, Nov 2026.)
@@ -49,6 +50,7 @@ export default function SingleModelPage({ model: m, all }: { model: Model; all: 
         name={m.name}
         word={`${m.brand} ${m.name}`}
         views={[{ label: MODEL_VIEW_LABEL.ANASH, image: side }]}
+        stage={<ProductStage title={`${m.brand} ${m.name}`} stage={getModelStage(m.slug)} isNew={m.isNew} />}
         colours={show?.colours}
         isNew={m.isNew}
         specs={[

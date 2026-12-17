@@ -26,7 +26,7 @@ export default function ScrollToTop() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
-          className="slant-sm fixed bottom-6 right-6 z-40 flex h-12 w-14 items-center justify-center bg-red text-white shadow-lg transition-transform hover:-translate-y-1"
+          className="slant-sm fixed bottom-6 right-6 z-30 flex h-12 w-14 items-center justify-center bg-red text-white shadow-lg transition-transform hover:-translate-y-1"
         >
           <TbArrowUp size={22} aria-hidden />
         </motion.button>

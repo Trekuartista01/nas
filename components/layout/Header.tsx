@@ -3,8 +3,9 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, Suspense } from "react";
+import { useCallback, useEffect, useRef, useState, Suspense, type FocusEvent, type PointerEvent } from "react";
 import { TbMenu2, TbX } from "react-icons/tb";
+import ModelsMenu, { type NavModel } from "@/components/layout/ModelsMenu";
 import Logo from "@/components/ui/Logo";
 import { BlockButton } from "@/components/ui/Buttons";
 import { useT } from "@/components/i18n/lang";
@@ -29,32 +30,92 @@ const CTA = { href: "/models", label: "See the models" };
  * like /nas-world/[slug], so the shell shows the links without an underline and the
  * live version streams in (same as the admin sidebar).
  */
-function NavLinks({ pathname }: { pathname: string }) {
+function NavLinks({ pathname, models, menuOpen, setMenuOpen }: NavLinksProps & { pathname: string }) {
   const isActive = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
+
+  // Closing waits a moment, so cutting the corner from MODELS down to a bike doesn't shut the menu.
+  const closeTimer = useRef<number | undefined>(undefined);
+  const openMenu = useCallback(() => {
+    window.clearTimeout(closeTimer.current);
+    setMenuOpen(true);
+  }, [setMenuOpen]);
+  const closeMenu = useCallback(() => {
+    window.clearTimeout(closeTimer.current);
+    setMenuOpen(false);
+  }, [setMenuOpen]);
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  const menuEvents = {
+    // Mouse only: on a touch screen a tap on MODELS simply opens /models.
+    onPointerEnter: (e: PointerEvent) => {
+      if (e.pointerType === "mouse") openMenu();
+    },
+    onPointerLeave: (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = window.setTimeout(() => setMenuOpen(false), 200);
+    },
+    onFocus: (e: FocusEvent) => {
+      if (e.target.matches(":focus-visible")) openMenu();
+    },
+    onBlur: (e: FocusEvent) => {
+      if (!e.currentTarget.contains(e.relatedTarget)) closeMenu();
+    },
+  };
+
   return (
     <ul className="hidden flex-1 justify-center gap-9 text-[13px] font-normal tracking-[0.14em] lg:flex">
-      {NAV.map((item) => (
-        <li key={item.href}>
-          <Link
-            href={item.href}
-            aria-current={isActive(item.href) ? "page" : undefined}
-            className={`transition-colors duration-300 hover:text-red ${isActive(item.href) ? "text-red" : "text-white"}`}
-          >
-            {item.label}
-          </Link>
-        </li>
-      ))}
+      {NAV.map((item) => {
+        const hasMenu = item.href === "/models" && models.length > 0;
+        return (
+          <li key={item.href} {...(hasMenu ? menuEvents : {})}>
+            {/* As tall as the bar, so the pointer never leaves the item on its way down to the menu. */}
+            <Link
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              aria-expanded={hasMenu ? menuOpen : undefined}
+              aria-controls={hasMenu && menuOpen ? "models-menu" : undefined}
+              onClick={closeMenu}
+              className={`flex h-20 items-center transition-colors duration-300 hover:text-red ${isActive(item.href) || (hasMenu && menuOpen) ? "text-red" : "text-white"}`}
+            >
+              {item.label}
+            </Link>
+            {hasMenu && <AnimatePresence>{menuOpen && <ModelsMenu models={models} onNavigate={closeMenu} />}</AnimatePresence>}
+          </li>
+        );
+      })}
     </ul>
   );
 }
 
-function LiveNavLinks() {
-  return <NavLinks pathname={usePathname()} />;
+interface NavLinksProps {
+  models: NavModel[];
+  menuOpen: boolean;
+  setMenuOpen: (open: boolean) => void;
 }
 
-export default function Header() {
+function LiveNavLinks(props: NavLinksProps) {
+  return <NavLinks pathname={usePathname()} {...props} />;
+}
+
+/** Closes the mobile menu once the new page is in place, so the old page never shows for a moment in between. */
+function CloseOnNavigate({ close }: { close: () => void }) {
+  const pathname = usePathname();
+  useEffect(() => close(), [pathname, close]);
+  return null;
+}
+
+export default function Header({ models }: { models: NavModel[] }) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  // Desktop dropdown under MODELS. Lives here because the bar turns solid while it is open.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menu = { models, menuOpen, setMenuOpen };
+  const closeMobile = useCallback(() => setOpen(false), []);
+  // A link to another page: CloseOnNavigate closes the menu when that page is in. A link to this page: close now.
+  const onMobileLink = (href: string) => {
+    if (window.location.pathname === href) closeMobile();
+  };
   // Past half a screen: solid background (only visible as a change over a hero, see HeroUnderNav).
   const [solid, setSolid] = useState(false);
   useEffect(() => {
@@ -67,6 +128,20 @@ export default function Header() {
       window.removeEventListener("resize", update);
     };
   }, []);
+
+  // Desktop dropdown: close with Escape, or when the window shrinks to the mobile bar.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onNarrow = () => !mq.matches && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onNarrow);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onNarrow);
+    };
+  }, [menuOpen]);
 
   // Full-screen mobile menu: lock the page behind it, close with Escape or when the screen grows to desktop.
   useEffect(() => {
@@ -95,15 +170,15 @@ export default function Header() {
     <>
       {/* Also transparent while a full-screen pinned video sets `data-nav-clear` on <html> (Sport Line), unless the menu is open. */}
       <header
-        data-solid={solid || open}
-        data-open={open}
-        className="sticky top-0 z-50 border-b border-line-3 bg-[rgba(12,12,12,.85)] backdrop-blur-md transition-[background-color,border-color] duration-500 ease-nas data-[open=true]:bg-ink [html:has([data-hero-under-nav])_&]:data-[solid=false]:border-transparent [html:has([data-hero-under-nav])_&]:data-[solid=false]:bg-transparent [html:has([data-hero-under-nav])_&]:data-[solid=false]:backdrop-blur-none [html[data-nav-clear]_&]:data-[open=false]:border-transparent [html[data-nav-clear]_&]:data-[open=false]:bg-transparent [html[data-nav-clear]_&]:data-[open=false]:backdrop-blur-none"
+        data-solid={solid || open || menuOpen}
+        data-open={open || menuOpen}
+        className="sticky top-0 z-50 border-b border-line-3 bg-[rgba(12,12,12,.85)] backdrop-blur-md transition-[background-color,border-color] duration-500 ease-nas max-lg:duration-[250ms] data-[open=true]:bg-ink data-[open=true]:backdrop-blur-none [html:has([data-hero-under-nav])_&]:data-[solid=false]:border-transparent [html:has([data-hero-under-nav])_&]:data-[solid=false]:bg-transparent [html:has([data-hero-under-nav])_&]:data-[solid=false]:backdrop-blur-none [html[data-nav-clear]_&]:data-[open=false]:border-transparent [html[data-nav-clear]_&]:data-[open=false]:bg-transparent [html[data-nav-clear]_&]:data-[open=false]:backdrop-blur-none"
       >
         <nav className="container-moto flex h-[76px] items-center gap-6 lg:h-20" aria-label={t("Navigimi kryesor", "Main navigation")}>
           <Logo />
 
-          <Suspense fallback={<NavLinks pathname="" />}>
-            <LiveNavLinks />
+          <Suspense fallback={<NavLinks pathname="" {...menu} />}>
+            <LiveNavLinks {...menu} />
           </Suspense>
 
           <div className="ml-auto flex items-center gap-3 lg:ml-0">
@@ -136,7 +211,12 @@ export default function Header() {
           </div>
         </nav>
       </header>
-      {/* Mobile menu: fills the screen under the bar. A fixed sibling of the header on its own layer, NOT a child: inside the
+      <Suspense fallback={null}>
+        <CloseOnNavigate close={closeMobile} />
+      </Suspense>
+      {/* Mobile menu: covers the whole screen, also behind the bar (z-50, above it). As tall as the screen with the browser's
+          toolbars hidden (lvh), and its content is laid out on the small height (svh), so nothing shows below it or jumps
+          when they slide in or out. A fixed sibling of the header on its own layer, NOT a child: inside the
           blurred header, iOS Safari dropped it for a frame whenever the header's layer was repainted (Dec 2026). */}
       <AnimatePresence>
         {open && (
@@ -146,10 +226,11 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 top-[76px] z-40 h-[calc(100dvh-76px)] transform-gpu overflow-y-auto overscroll-contain border-t border-line bg-ink will-change-[opacity] lg:hidden"
+            className="fixed inset-x-0 top-0 z-40 h-lvh transform-gpu bg-ink will-change-[opacity] lg:hidden"
           >
+            <div className="h-dvh overflow-y-auto overscroll-contain pt-[76px]">
             {/* Links and CTA centred on the screen, both ways. */}
-            <div className="container-moto flex min-h-full flex-col items-center justify-center gap-12 py-10 text-center">
+            <div className="container-moto flex min-h-[calc(100svh-76px)] flex-col items-center justify-center gap-12 py-10 text-center">
               <ul className="flex flex-col items-center gap-2">
                 {NAV.map((item, i) => (
                   <motion.li
@@ -164,7 +245,7 @@ export default function Header() {
                   >
                     <Link
                       href={item.href}
-                      onClick={() => setOpen(false)}
+                      onClick={() => onMobileLink(item.href)}
                       className="block px-4 py-4 text-[28px] font-bold uppercase leading-none tracking-[0.02em] hover:text-red"
                     >
                       {item.label}
@@ -172,9 +253,10 @@ export default function Header() {
                   </motion.li>
                 ))}
               </ul>
-              <BlockButton href={CTA.href} marks={false} onClick={() => setOpen(false)}>
+              <BlockButton href={CTA.href} marks={false} onClick={() => onMobileLink(CTA.href)}>
                 {CTA.label}
               </BlockButton>
+            </div>
             </div>
           </motion.div>
         )}

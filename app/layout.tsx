@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 // Header/Footer live in app/(site)/layout.tsx (public pages) so the admin panel can have its own chrome.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // English only (client, Dec 2026).
-    <html lang="en" className={`${publica.variable} antialiased`}>
+    // English only (client, Dec 2026). data-scroll-behavior: Next jumps to the top on a page change instead of smooth-scrolling there.
+    <html lang="en" data-scroll-behavior="smooth" className={`${publica.variable} antialiased`}>
       <head>
         {/* Without JavaScript, nothing waits for a reveal animation: show everything as is. */}
         <noscript>

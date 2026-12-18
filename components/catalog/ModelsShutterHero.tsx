@@ -1,16 +1,17 @@
 "use client";
 
-import { animate, motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
-import { useEffect, useId, useLayoutEffect, useState, type ReactNode } from "react";
+import { cubicBezier } from "framer-motion";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { LineupReveal } from "@/components/catalog/LineupReveal";
-import { useIsMobile, useReducedMotionSafe } from "@/components/motion/useMotionScale";
+import { setNavClear } from "@/components/motion/navClear";
+import { useReducedMotionSafe } from "@/components/motion/useMotionScale";
 
 interface ModelsShutterHeroProps {
   /** Sprayed on the door and the page h1 (a heading: English only). */
   title?: string;
   /** The lineup the door opens onto (the catalog filters + grid). */
   children: ReactNode;
-  /** Slats on desktop / phones. */
+  /** Slats on desktop / phones (< 768px). */
   slats?: number;
   mobileSlats?: number;
   /** How long the door takes to roll up, and how long it stays shut first (seconds). */
@@ -23,103 +24,136 @@ interface ModelsShutterHeroProps {
 const OVERLAP = 0.4;
 /** Bottom rail height, px. */
 const RAIL = 26;
+/** The door's ease (slow start, long settle) and how finely each slat's path is sampled into keyframes. */
+const EASE = cubicBezier(0.6, 0, 0.25, 1);
+const SAMPLES = 60;
 
 /**
- * /models: a closed roller shutter with MODELET sprayed on it, over the lineup. When the page opens
+ * /models: a closed roller shutter with MODELS sprayed on it, over the lineup. When the page opens
  * the door rolls up by itself (`duration`, 1s, after a short `delay`): slat by slat, bottom first, each
  * slat riding up into the one above, then squashing to 0.85 into the drum, and uncovers the lineup
  * (filters + model grid) sitting in its normal place behind it. The door is a fixed overlay that
- * hides when it is up; the page scrolls normally the whole time. At half open it tells the lineup
- * (LineupReveal) to ease in: filters, sort row and cards rise into place one after another.
+ * hides when it is up; the page scrolls normally the whole time.
+ *
+ * Smoothness (Dec 2026, it stuttered on phones): every slat's path is worked out once and handed to the
+ * browser as a Web Animation (transform only), so the door runs on the compositor and a busy main thread
+ * (hydration, image decodes, the lineup's own entrance) can't make it stutter. Phone and desktop doors
+ * are both in the server HTML (one hidden by CSS), so the slat count never changes after load.
+ * The lineup (LineupReveal) starts easing in as the door starts to lift, so it is in place by the time
+ * the door uncovers it (it used to wait for half open and the door uncovered an empty page).
  * Plays on every visit, also when Next shows a kept-alive copy of the page again.
- * The header stays clear while the door moves (`data-nav-clear` on <html>, as on the Sport Line video).
+ * The header stays clear while the door is down (`setNavClear`, as on the Sport Line video).
  * Reduced motion: no door, just the lineup. The slats are aria-hidden; the real <h1> is visually hidden.
  */
 export default function ModelsShutterHero({ title = "MODELS", children, slats = 16, mobileSlats = 10, duration = 1, delay = 0.15 }: ModelsShutterHeroProps) {
   const reduce = useReducedMotionSafe();
-  const mobile = useIsMobile();
-  const n = mobile ? mobileSlats : slats;
-
-  const progress = useMotionValue(0);
-  const visibility = useTransform(progress, (v) => (v >= 1 ? "hidden" : "visible"));
-  // The lineup eases in once the door is about half open (LineupReveal → CatalogLayout / CatalogGrid);
-  // set from the progress change events below.
+  const door = useRef<HTMLDivElement>(null);
   const [opened, setOpened] = useState(false);
 
   // Every visit starts with the door shut, before paint: Next can keep this page alive in the
   // background and show it again (e.g. "See all models" on the homepage), and effects re-run then.
   useLayoutEffect(() => {
-    if (!reduce) progress.set(0);
-  }, [reduce, progress]);
+    if (reduce || !door.current) return;
+    door.current.style.visibility = "visible";
+    // Replays the lineup entrance on a kept-alive revisit.
+    setOpened(false);
+    setNavClear("shutter", true);
+    return () => setNavClear("shutter", false);
+  }, [reduce]);
 
-  // Roll up once, on arrival. Wait until the browser is idle after the page has rendered (hydration
-  // and the first image decodes cost long frames), then two frames more, so the door never starts on a
-  // busy main thread and stutters.
+  // Roll up once, on arrival. Wait until the browser is idle after the page has rendered, then two
+  // frames more, so the door starts on a quiet main thread.
   useEffect(() => {
-    if (reduce) {
-      progress.set(1);
-      return;
-    }
-    let controls: ReturnType<typeof animate> | undefined;
+    const el = door.current;
+    if (reduce || !el) return;
+    let anims: Animation[] = [];
     let raf = 0;
     const go = () => {
       raf = requestAnimationFrame(() => {
         raf = requestAnimationFrame(() => {
-          controls = animate(progress, 1, { duration, delay, ease: [0.6, 0, 0.25, 1] });
+          const set = el.querySelector<HTMLElement>(window.matchMedia("(max-width: 767px)").matches ? "[data-door=phone]" : "[data-door=desk]");
+          if (!set) return;
+          anims = rollUp(set, duration * 1000, delay * 1000);
+          setOpened(true);
+          anims[0]?.finished.then(
+            () => {
+              el.style.visibility = "hidden";
+              setNavClear("shutter", false);
+            },
+            () => {}, // cancelled (page left or shown again)
+          );
         });
       });
     };
     // Safari has no requestIdleCallback: a short timeout stands in.
     const hasIdle = typeof window.requestIdleCallback === "function";
-    const idle = hasIdle ? window.requestIdleCallback(go, { timeout: 700 }) : window.setTimeout(go, 200);
+    const idle = hasIdle ? window.requestIdleCallback(go, { timeout: 400 }) : window.setTimeout(go, 150);
     return () => {
       if (hasIdle) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
       cancelAnimationFrame(raf);
-      controls?.stop();
+      anims.forEach((a) => a.cancel());
     };
-  }, [reduce, progress, duration, delay]);
-
-  // Header clear while the door is shut or moving.
-  useMotionValueEvent(progress, "change", (p) => {
-    // Follows the door both ways: the reset to 0 hides the lineup again, half open shows it.
-    setOpened(p >= 0.45);
-    const html = document.documentElement;
-    if (p < 1) html.setAttribute("data-nav-clear", "");
-    else html.removeAttribute("data-nav-clear");
-  });
-  useEffect(() => () => document.documentElement.removeAttribute("data-nav-clear"), []);
+  }, [reduce, duration, delay]);
 
   return (
     <>
-      <h1 className="sr-only">
-        {title}
-      </h1>
-      <LineupReveal.Provider value={opened}>{children}</LineupReveal.Provider>
+      <h1 className="sr-only">{title}</h1>
+      <LineupReveal.Provider value={reduce ? null : opened}>{children}</LineupReveal.Provider>
       {!reduce && (
-        <motion.div style={{ visibility }} className="pointer-events-none fixed inset-0 z-40">
-          <Shutter title={title} count={n} progress={progress} />
-        </motion.div>
+        <div ref={door} className="pointer-events-none fixed inset-0 z-40 motion-reduce:hidden">
+          <Shutter title={title} count={mobileSlats} kind="phone" className="md:hidden" />
+          <Shutter title={title} count={slats} kind="desk" className="max-md:hidden" />
+        </div>
       )}
     </>
   );
 }
 
-/* ───────────────────────── Shutter (front layer) ───────────────────────── */
-
-function Shutter({ title, count, progress }: { title: string; count: number; progress: MotionValue<number> }) {
-  const filterId = useId().replace(/:/g, "");
+/**
+ * Starts the door's Web Animations: each slat, the rail and the rail's glow follow the same eased lift,
+ * sampled into SAMPLES linear keyframes (transforms + opacity only). Returns them (the first is the bottom slat).
+ */
+function rollUp(set: HTMLElement, duration: number, delay: number): Animation[] {
+  const slats = Array.from(set.querySelectorAll<HTMLElement>("[data-slat]"));
+  const count = slats.length;
   // Lift of the bottom slat in "slat heights": the bottom slat travels the whole curtain plus the
   // overlap build-up of every slat above it, plus one slat to clear into the drum.
   const travel = count + (count - 1) * OVERLAP + 1;
-  const lift = useTransform(progress, [0, 1], [0, travel]);
+  const lifts = Array.from({ length: SAMPLES + 1 }, (_, k) => EASE(k / SAMPLES) * travel);
+  const timing: KeyframeAnimationOptions = { duration, delay, easing: "linear", fill: "both" };
 
+  const anims = slats.reverse().map((slat) => {
+    const index = Number(slat.dataset.slat);
+    const fromBottom = count - 1 - index;
+    const frames = lifts.map((l) => {
+      // Bottom first: this slat starts moving once the ones below have ridden OVERLAP into it.
+      const own = Math.max(0, l - fromBottom * OVERLAP);
+      // Squash to 0.85 over the last slat and a half before the drum, but only once this slat moves (eased
+      // in over its first half slat): at rest every slat is full height, so the closed door has no gaps.
+      const near = 0.85 + 0.15 * Math.min(Math.max((index - own) / 1.5, 0), 1);
+      const scale = 1 - (1 - near) * Math.min(own / 0.5, 1);
+      return { transform: `translateY(${(-own * 100).toFixed(3)}%) scaleY(${scale.toFixed(4)})` };
+    });
+    return slat.animate(frames, timing);
+  });
+  const rail = set.querySelector<HTMLElement>("[data-rail]");
+  const glow = set.querySelector<HTMLElement>("[data-glow]");
+  if (rail) anims.push(rail.animate(lifts.map((l) => ({ transform: `translateY(${(-l * 100).toFixed(3)}%)` })), timing));
+  if (glow) anims.push(glow.animate(lifts.map((l) => ({ opacity: l < 0.6 ? (l / 0.6) * 0.7 : Math.min(1, 0.7 + ((l - 0.6) / 3.4) * 0.3) })), timing));
+  return anims;
+}
+
+/* ───────────────────────── Shutter (front layer) ───────────────────────── */
+
+function Shutter({ title, count, kind, className }: { title: string; count: number; kind: "phone" | "desk"; className: string }) {
+  const filterId = `spray-${useId().replace(/:/g, "")}`;
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
+    <div aria-hidden data-door={kind} className={`pointer-events-none absolute inset-0 ${className}`}>
       <svg width="0" height="0" className="absolute">
         <defs>
           {/* Rough spray edge for the stencil paint. */}
-          <filter id={`spray-${filterId}`} x="-5%" y="-5%" width="110%" height="110%">
+          <filter id={filterId} x="-5%" y="-5%" width="110%" height="110%">
             <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n" />
             <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
           </filter>
@@ -129,9 +163,9 @@ function Shutter({ title, count, progress }: { title: string; count: number; pro
       {/* The curtain area: below the housing. Slats are clipped at its top edge (into the drum). */}
       <div className="absolute inset-x-0 bottom-0 top-[calc(76px+30px)] overflow-hidden lg:top-[calc(80px+30px)]">
         {Array.from({ length: count }, (_, i) => (
-          <Slat key={i} index={i} count={count} lift={lift} title={title} filterId={`spray-${filterId}`} />
+          <Slat key={i} index={i} count={count} title={title} filterId={filterId} />
         ))}
-        <Rail count={count} lift={lift} />
+        <Rail count={count} />
       </div>
 
       {/* Housing: header height + the drum. */}
@@ -139,7 +173,6 @@ function Shutter({ title, count, progress }: { title: string; count: number; pro
         <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
         <div className="absolute inset-x-0 bottom-[6px] h-[3px] bg-black/60" />
       </div>
-
     </div>
   );
 }
@@ -148,28 +181,12 @@ function Shutter({ title, count, progress }: { title: string; count: number; pro
  * Slat `index` (0 = top). The curtain is `count` slats tall; the rail sits on the bottom slat.
  * The 2px black shadow under each slat covers the hairline seams fractional heights leave.
  */
-function Slat({ index, count, lift, title, filterId }: { index: number; count: number; lift: MotionValue<number>; title: string; filterId: string }) {
-  const fromBottom = count - 1 - index;
-  // Bottom first: this slat starts moving once the ones below have ridden OVERLAP into it.
-  const own = useTransform(lift, (l) => Math.max(0, l - fromBottom * OVERLAP));
-  const y = useTransform(own, (o) => `${-o * 100}%`);
-  // Squash to 0.85 over the last slat and a half before the drum, but only once this slat moves (eased
-  // in over its first half slat): at rest every slat is full height, so the closed door has no gaps.
-  const scaleY = useTransform(own, (o) => {
-    const near = 0.85 + 0.15 * Math.min(Math.max((index - o) / 1.5, 0), 1);
-    return 1 - (1 - near) * Math.min(o / 0.5, 1);
-  });
+function Slat({ index, count, title, filterId }: { index: number; count: number; title: string; filterId: string }) {
   const h = `calc((100% - ${RAIL}px) / ${count})`;
-
   return (
-    <motion.div
-      style={{
-        y,
-        scaleY,
-        top: `calc(${h} * ${index})`,
-        height: h,
-        zIndex: index,
-      }}
+    <div
+      data-slat={index}
+      style={{ top: `calc(${h} * ${index})`, height: h, zIndex: index }}
       className="absolute inset-x-0 origin-top overflow-hidden border-b border-black bg-[linear-gradient(180deg,#2e2e2e_0%,#1d1d1d_38%,#141414_62%,#232323_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,.09),0_2px_0_#000] will-change-transform"
     >
       {/* Brushed metal + grain. */}
@@ -186,7 +203,7 @@ function Slat({ index, count, lift, title, filterId }: { index: number; count: n
       >
         <Paint title={title} filterId={filterId} />
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -213,26 +230,18 @@ function Paint({ title, filterId }: { title: string; filterId: string }) {
 }
 
 /** Thick bottom rail with a centre handle; rides with the bottom slat. A warm glow hangs under it once it lifts. */
-function Rail({ count, lift }: { count: number; lift: MotionValue<number> }) {
-  const y = useTransform(lift, (l) => `${-l * 100}%`);
-  const glow = useTransform(lift, [0, 0.6, 4], [0, 0.7, 1]);
+function Rail({ count }: { count: number }) {
   return (
-    <motion.div
-      style={{
-        y,
-        height: `calc((100% - ${RAIL}px) / ${count})`,
-        zIndex: count + 1,
-      }}
+    <div
+      data-rail
+      style={{ height: `calc((100% - ${RAIL}px) / ${count})`, zIndex: count + 1 }}
       className="absolute inset-x-0 bottom-0 will-change-transform"
     >
       {/* The rail is the bottom RAIL px of this box (same height as a slat so it moves in step). */}
       <div className="absolute inset-x-0 bottom-0 h-[26px] border-t border-white/15 bg-[linear-gradient(180deg,#3a3a3a,#1a1a1a_60%,#0d0d0d)]">
         <div className="absolute left-1/2 top-1/2 h-2.5 w-24 -translate-x-1/2 -translate-y-1/2 rounded-[2px] border border-black/70 bg-[linear-gradient(180deg,#4a4a4a,#222)]" />
       </div>
-      <motion.div
-        style={{ opacity: glow }}
-        className="absolute inset-x-[8%] top-full h-28 bg-[radial-gradient(ellipse_55%_100%_at_50%_0%,rgba(255,170,80,.2),transparent_70%)]"
-      />
-    </motion.div>
+      <div data-glow className="absolute inset-x-[8%] top-full h-28 bg-[radial-gradient(ellipse_55%_100%_at_50%_0%,rgba(255,170,80,.2),transparent_70%)] opacity-0" />
+    </div>
   );
 }

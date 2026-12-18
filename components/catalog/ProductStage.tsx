@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, type PanInfo, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import type { ModelStage } from "@/data/model-details";
@@ -16,6 +16,13 @@ const EASE = [0.2, 0.8, 0.2, 1] as const;
 /** Drawn width of a 2.4:1 photo covering the stage: portrait = 4:3 box (0.75 × 2.4 = 1.8 × the width); landscape = the wider of the screen and 2.4 × the stage height. */
 const SIZES = "(orientation: portrait) 180vw, max(100vw, calc((100vh - 76px) * 2.4))";
 
+/** A swiped photo slides in from the side it was pulled from; a tab click (0) crossfades as before. */
+const SLIDE: Variants = {
+  enter: (d: number) => (d ? { x: d > 0 ? "35%" : "-35%", opacity: 0, scale: 1 } : { x: 0, opacity: 0, scale: 1.015 }),
+  center: { x: 0, opacity: 1, scale: 1 },
+  exit: (d: number) => (d ? { x: d > 0 ? "-35%" : "35%", opacity: 0 } : { opacity: 0 }),
+};
+
 /**
  * Full-screen stage at the top of a model page (Dec 2026, panel design image 97): the client's studio
  * photos fill the screen under the header; the panel on the left switches the view (SIDE / FRONT /
@@ -24,7 +31,10 @@ const SIZES = "(orientation: portrait) 180vw, max(100vw, calc((100vh - 76px) * 2
  * landscape tablets and phones) get the full-screen stage with the panel on the left; portrait screens
  * (phones, portrait tablets) a 4:3 stage with the tabs in a row under it, since filling a tall screen
  * would crop the bike at both ends.
- * Reduced motion: no crossfade, the video does not autoplay (controls instead).
+ * Swipe (Dec 2026): drag the photo sideways (finger or mouse) to step through every photo of every view in
+ * order, the 360° video last; it wraps around, and the tabs follow. The photo follows the finger with some
+ * resistance and the next one slides in from that side; vertical swipes still scroll the page.
+ * Reduced motion: no crossfade or slide, the video does not autoplay (controls instead) and can't be swiped.
  */
 export default function ProductStage({ title, stage, isNew = false }: ProductStageProps) {
   const reduce = useReducedMotion();
@@ -36,10 +46,31 @@ export default function ProductStage({ title, stage, isNew = false }: ProductSta
   const image = images[shot];
 
   const pick = (i: number) => {
+    setDir(0);
     setTab(i);
     setShot(0);
   };
-  const step = (by: number) => setShot((s) => (s + by + images.length) % images.length);
+  // Arrows: within the current view. -1 / 1 = the side the next photo comes in from (0 = a tab click: crossfade).
+  const [dir, setDir] = useState(0);
+  const step = (by: number) => {
+    setDir(by);
+    setShot((s) => (s + by + images.length) % images.length);
+  };
+
+  // Swipe: through every photo of every view in order, then the 360° video, and around.
+  const slides = [...stage.views.flatMap((v, t) => v.images.map((_, s) => [t, s] as const)), ...(stage.video ? [[stage.views.length, 0] as const] : [])];
+  const current = slides.findIndex(([t, s]) => t === tab && s === shot);
+  const swipe = (by: number) => {
+    const [t, s] = slides[(current + by + slides.length) % slides.length];
+    setDir(by);
+    setTab(t);
+    setShot(s);
+  };
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    if (info.offset.x < -60 || info.velocity.x < -500) swipe(1);
+    else if (info.offset.x > 60 || info.velocity.x > 500) swipe(-1);
+  };
+  const swipeable = slides.length > 1 && !(isVideo && reduce);
 
   // Warm the cache with every photo once the page has loaded, so switching tabs never waits.
   useEffect(() => {
@@ -65,14 +96,21 @@ export default function ProductStage({ title, stage, isNew = false }: ProductSta
   return (
     <section aria-label={`${title}, photos`} className="relative bg-ink">
       <div className="relative w-full overflow-hidden bg-[#e9e9e9] portrait:aspect-[4/3] landscape:h-[calc(100svh-76px)] landscape:min-h-[260px] lg:landscape:h-[calc(100svh-80px)]">
-        <AnimatePresence initial={false}>
+        <AnimatePresence initial={false} custom={dir}>
           <motion.div
             key={isVideo ? "video" : image?.src}
-            initial={{ opacity: 0, scale: 1.015 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
+            custom={dir}
+            variants={SLIDE}
+            initial="enter"
+            animate="center"
+            exit="exit"
             transition={fade}
-            className="absolute inset-0"
+            drag={swipeable ? "x" : false}
+            dragDirectionLock
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.5}
+            onDragEnd={onDragEnd}
+            className={`absolute inset-0 ${swipeable ? "cursor-grab active:cursor-grabbing" : ""}`}
           >
             {/* Full bleed. The photos and the video are pre-widened to 2.4:1 (scripts/showcase-images.mjs),
                 so filling the screen crops only added backdrop and the whole bike stays in view. */}
